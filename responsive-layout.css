@@ -2073,3 +2073,128 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
   color: #34d399 !important;
   -webkit-text-fill-color: #34d399 !important;
 }
+
+
+/* LIGHT THEME REGRESSION GUARD — scoped to the user's explicit light theme.
+   Device-level prefers-color-scheme rules above must never recolor light-mode
+   text or controls when the user has selected the white Bilocost appearance. */
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app,
+:root[data-theme="light"] #view,
+:root[data-theme="light"] #page,
+:root[data-theme="light"] .wrap,
+:root[data-theme="light"] .pw {
+  color: var(--ink, #17231c) !important;
+  background-color: var(--bg, #ffffff);
+}
+:root[data-theme="light"] #view p,
+:root[data-theme="light"] #view small,
+:root[data-theme="light"] #view label,
+:root[data-theme="light"] #view .sub,
+:root[data-theme="light"] #view .meta,
+:root[data-theme="light"] #view .muted,
+:root[data-theme="light"] #view .hint,
+:root[data-theme="light"] #view .usd,
+:root[data-theme="light"] #page p,
+:root[data-theme="light"] #page small,
+:root[data-theme="light"] #page label,
+:root[data-theme="light"] #page .sub,
+:root[data-theme="light"] #page .meta,
+:root[data-theme="light"] .sheet p,
+:root[data-theme="light"] .sheet small,
+:root[data-theme="light"] .sheet label,
+:root[data-theme="light"] [role="dialog"] p,
+:root[data-theme="light"] [role="dialog"] small,
+:root[data-theme="light"] [role="dialog"] label {
+  color: var(--mute, #5f6b63) !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view h1,
+:root[data-theme="light"] #view h2,
+:root[data-theme="light"] #view h3,
+:root[data-theme="light"] #view h4,
+:root[data-theme="light"] #view strong,
+:root[data-theme="light"] #view b,
+:root[data-theme="light"] #page h1,
+:root[data-theme="light"] #page h2,
+:root[data-theme="light"] #page h3,
+:root[data-theme="light"] #page h4,
+:root[data-theme="light"] .sheet h1,
+:root[data-theme="light"] .sheet h2,
+:root[data-theme="light"] .sheet h3,
+:root[data-theme="light"] [role="dialog"] h1,
+:root[data-theme="light"] [role="dialog"] h2,
+:root[data-theme="light"] [role="dialog"] h3 {
+  color: var(--ink, #17231c) !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view input,
+:root[data-theme="light"] #view select,
+:root[data-theme="light"] #view textarea,
+:root[data-theme="light"] #page input,
+:root[data-theme="light"] #page select,
+:root[data-theme="light"] #page textarea,
+:root[data-theme="light"] .sheet input,
+:root[data-theme="light"] .sheet select,
+:root[data-theme="light"] .sheet textarea,
+:root[data-theme="light"] [role="dialog"] input,
+:root[data-theme="light"] [role="dialog"] select,
+:root[data-theme="light"] [role="dialog"] textarea {
+  color: var(--ink, #17231c) !important;
+  background: var(--card, #ffffff) !important;
+  border-color: var(--line, #dce5df) !important;
+  -webkit-text-fill-color: var(--ink, #17231c) !important;
+}
+:root[data-theme="light"] #view input::placeholder,
+:root[data-theme="light"] #view textarea::placeholder,
+:root[data-theme="light"] #page input::placeholder,
+:root[data-theme="light"] #page textarea::placeholder,
+:root[data-theme="light"] .sheet input::placeholder,
+:root[data-theme="light"] .sheet textarea::placeholder {
+  color: var(--mute, #5f6b63) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--mute, #5f6b63) !important;
+}
+:root[data-theme="light"] #view .card,
+:root[data-theme="light"] #view .seller,
+:root[data-theme="light"] #view .safe,
+:root[data-theme="light"] #view .warn,
+:root[data-theme="light"] #view .sheet,
+:root[data-theme="light"] #view .bottom-sheet,
+:root[data-theme="light"] .sheet,
+:root[data-theme="light"] .bottom-sheet,
+:root[data-theme="light"] [role="dialog"],
+:root[data-theme="light"] [role="alertdialog"] {
+  color: var(--ink, #17231c) !important;
+  background-color: var(--card, #ffffff) !important;
+}
+:root[data-theme="light"] nav {
+  color: var(--ink, #17231c);
+  background-color: var(--bar, #ffffff);
+  border-color: var(--line, #dce5df);
+}
+:root[data-theme="light"] nav button:not(.plus) {
+  color: var(--mute, #5f6b63);
+}
+:root[data-theme="light"] nav button[aria-current="page"]:not(.plus) {
+  color: var(--pri, #087542);
+  background: var(--mint, #e8f5ed);
+}
+/* The hero is intentionally green: keep its white copy and white CTA intact. */
+:root[data-theme="light"] #view .hero h1,
+:root[data-theme="light"] #view .hero h2,
+:root[data-theme="light"] #view .hero h3,
+:root[data-theme="light"] #view .hero p,
+:root[data-theme="light"] #view .hero small,
+:root[data-theme="light"] #view .hero span:not(.btn),
+:root[data-theme="light"] #view .hero strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view .hero .btn,
+:root[data-theme="light"] #view .hero button,
+:root[data-theme="light"] #view .hero a.btn {
+  color: #075b35 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
