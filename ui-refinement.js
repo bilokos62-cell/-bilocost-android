@@ -593,4 +593,113 @@
   `;
   (document.head||document.documentElement).appendChild(authResponsiveStyle);
 
+
+  /* Explicit light theme always wins over device-level dark-mode media rules.
+     This final layer is injected after every other refinement style so that
+     Android/browser dark preferences cannot recolor the white interface. */
+  const explicitLightThemeStyle=document.createElement("style");
+  explicitLightThemeStyle.id="bilocost-explicit-light-theme-guard";
+  explicitLightThemeStyle.textContent=`
+    :root[data-theme="light"] body,
+    :root[data-theme="light"] .app,
+    :root[data-theme="light"] #view,
+    :root[data-theme="light"] #page,
+    :root[data-theme="light"] .wrap,
+    :root[data-theme="light"] .pw {
+      color:var(--ink,#17231c)!important;
+      background-color:var(--bg,#fff);
+    }
+    :root[data-theme="light"] #view p,
+    :root[data-theme="light"] #view small,
+    :root[data-theme="light"] #view label,
+    :root[data-theme="light"] #view .sub,
+    :root[data-theme="light"] #view .meta,
+    :root[data-theme="light"] #view .usd,
+    :root[data-theme="light"] #view .hint,
+    :root[data-theme="light"] #page p,
+    :root[data-theme="light"] #page small,
+    :root[data-theme="light"] #page label,
+    :root[data-theme="light"] #page .sub,
+    :root[data-theme="light"] #page .meta,
+    :root[data-theme="light"] .sheet p,
+    :root[data-theme="light"] .sheet small,
+    :root[data-theme="light"] .sheet label {
+      color:var(--mute,#475569)!important;
+      -webkit-text-fill-color:var(--mute,#475569)!important;
+      opacity:1!important;
+    }
+    :root[data-theme="light"] #view h1,
+    :root[data-theme="light"] #view h2,
+    :root[data-theme="light"] #view h3,
+    :root[data-theme="light"] #view h4,
+    :root[data-theme="light"] #view strong,
+    :root[data-theme="light"] #view b,
+    :root[data-theme="light"] #page h1,
+    :root[data-theme="light"] #page h2,
+    :root[data-theme="light"] #page h3,
+    :root[data-theme="light"] #page h4,
+    :root[data-theme="light"] .sheet h1,
+    :root[data-theme="light"] .sheet h2,
+    :root[data-theme="light"] .sheet h3,
+    :root[data-theme="light"] .sheet h4 {
+      color:var(--ink,#17231c)!important;
+      -webkit-text-fill-color:var(--ink,#17231c)!important;
+      opacity:1!important;
+    }
+    :root[data-theme="light"] #view input,
+    :root[data-theme="light"] #view select,
+    :root[data-theme="light"] #view textarea,
+    :root[data-theme="light"] #page input,
+    :root[data-theme="light"] #page select,
+    :root[data-theme="light"] #page textarea,
+    :root[data-theme="light"] .sheet input,
+    :root[data-theme="light"] .sheet select,
+    :root[data-theme="light"] .sheet textarea {
+      color:var(--ink,#17231c)!important;
+      -webkit-text-fill-color:var(--ink,#17231c)!important;
+      background:var(--card,#fff)!important;
+      border-color:var(--line,#dbe3ed)!important;
+      opacity:1!important;
+    }
+    :root[data-theme="light"] #view input::placeholder,
+    :root[data-theme="light"] #view textarea::placeholder,
+    :root[data-theme="light"] #page input::placeholder,
+    :root[data-theme="light"] #page textarea::placeholder {
+      color:var(--mute,#64748b)!important;
+      -webkit-text-fill-color:var(--mute,#64748b)!important;
+      opacity:1!important;
+    }
+    :root[data-theme="light"] [role="dialog"],
+    :root[data-theme="light"] [role="alertdialog"],
+    :root[data-theme="light"] dialog[open],
+    :root[data-theme="light"] .modal,
+    :root[data-theme="light"] .dialog,
+    :root[data-theme="light"] .popup,
+    :root[data-theme="light"] .sheet,
+    :root[data-theme="light"] .bottom-sheet {
+      color:var(--ink,#17231c)!important;
+      background:var(--card,#fff)!important;
+    }
+    :root[data-theme="light"] .hero h1,
+    :root[data-theme="light"] .hero h2,
+    :root[data-theme="light"] .hero h3,
+    :root[data-theme="light"] .hero p,
+    :root[data-theme="light"] .hero small,
+    :root[data-theme="light"] .hero span,
+    :root[data-theme="light"] .hero em,
+    :root[data-theme="light"] .hero strong {
+      color:#fff!important;
+      -webkit-text-fill-color:#fff!important;
+    }
+    :root[data-theme="light"] .hero .btn,
+    :root[data-theme="light"] .hero button,
+    :root[data-theme="light"] .hero a.btn {
+      color:#075b35!important;
+      -webkit-text-fill-color:#075b35!important;
+      background:#fff!important;
+      border-color:#fff!important;
+    }
+  `;
+  (document.head||document.documentElement).appendChild(explicitLightThemeStyle);
+
 })();
