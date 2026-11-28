@@ -245,15 +245,23 @@
       #view input::placeholder, #view textarea::placeholder { color: var(--mute) !important; opacity: 1 !important; }
       #view button, #view .btn { opacity: 1 !important; }
     }
-    @media (prefers-color-scheme: dark) {
-      #view p, #view small, #view label, #view .sub, #view .meta,
-      #view .usd, #view .hint, #page p, #page small, .sheet p, .sheet small, .sheet label {
-        color: #cbd5e1 !important;
-      }
-      #view h1, #view h2, #view h3, #view h4, #view b, #view strong,
-      #page h1, #page h2, #page h3, #page h4, .sheet h1, .sheet h2, .sheet h3 {
-        color: #f8fafc !important;
-      }
+    /* Respect Bilocost's selected theme, not the operating-system preference. */
+    :root[data-theme="dark"] #view p, :root[data-theme="dark"] #view small,
+    :root[data-theme="dark"] #view label, :root[data-theme="dark"] #view .sub,
+    :root[data-theme="dark"] #view .meta, :root[data-theme="dark"] #view .usd,
+    :root[data-theme="dark"] #view .hint, :root[data-theme="dark"] #page p,
+    :root[data-theme="dark"] #page small, :root[data-theme="dark"] .sheet p,
+    :root[data-theme="dark"] .sheet small, :root[data-theme="dark"] .sheet label {
+      color: #cbd5e1 !important;
+    }
+    :root[data-theme="dark"] #view h1, :root[data-theme="dark"] #view h2,
+    :root[data-theme="dark"] #view h3, :root[data-theme="dark"] #view h4,
+    :root[data-theme="dark"] #view b, :root[data-theme="dark"] #view strong,
+    :root[data-theme="dark"] #page h1, :root[data-theme="dark"] #page h2,
+    :root[data-theme="dark"] #page h3, :root[data-theme="dark"] #page h4,
+    :root[data-theme="dark"] .sheet h1, :root[data-theme="dark"] .sheet h2,
+    :root[data-theme="dark"] .sheet h3 {
+      color: #f8fafc !important;
     }
     :root[data-theme="dark"] #view p, :root[data-theme="dark"] #view small,
     :root[data-theme="dark"] #view label, :root[data-theme="dark"] #view .sub,
