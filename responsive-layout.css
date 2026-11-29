@@ -1812,7 +1812,7 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 
   /* The app shell defines nav at z-index 130. Keep the page layer below it
      but above the header so bottom navigation remains tappable on subpages. */
-  .app > #page {
+  body > #page {
     z-index: 120 !important;
   }
 
