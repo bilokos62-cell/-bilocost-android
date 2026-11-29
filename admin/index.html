@@ -85,7 +85,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
   identity:{title:"Identités en attente",hint:"Examinez les justificatifs dans l’espace sécurisé.",collection:"identity_verifications",status:"pending"},
   services:{title:"Services à activer",hint:"Activation uniquement après vérification de l’abonnement de 6 USD.",collection:"services",status:"PENDING_SUBSCRIPTION"},
   rentals:{title:"Locations à examiner",hint:"Vérifiez le dossier et les conditions avant publication.",collection:"rentalListings",status:"PENDING_REVIEW"},
-  ads:{title:"Demandes publicitaires",hint:"Accord commercial et paiement à vérifier avant activation.",collection:"adCampaignRequests",status:"PENDING_REVIEW"}
+  ads:{title:"Demandes publicitaires",hint:"Vérifiez la référence et le paiement avant activation.",collection:"adCampaignRequests",status:"AWAITING_PAYMENT_CONFIRMATION"}
  };
  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function message(t){$("welcome").textContent=t;}
