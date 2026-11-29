@@ -33,11 +33,11 @@ const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION â
 if (mobileScrollFixStart < 0) fail("Single-owner mobile scroll fix is missing");
 const mobileScrollFix = responsiveCss.slice(mobileScrollFixStart);
 for (const [label, pattern] of [
-  ["Mobile viewport lock", /html, body\\s*\\{[^}]*overflow:\\s*hidden\\s*!important/s],
-  ["Fixed app shell", /\\.app\\s*\\{[^}]*position:\\s*fixed\\s*!important/s],
-  ["Scrollable home screen", /#view\\.wrap\\s*\\{[^}]*overflow-y:\\s*auto\\s*!important/s],
-  ["Scrollable secondary screens", /#page\\s*\\{[^}]*overflow-y:\\s*auto\\s*!important/s],
-  ["Fixed bottom navigation", /nav\\s*\\{[^}]*position:\\s*fixed\\s*!important[^}]*z-index:\\s*220\\s*!important/s],
+  ["Mobile viewport lock", /html, body\s*\{[^}]*overflow:\s*hidden\s*!important/s],
+  ["Fixed app shell", /\.app\s*\{[^}]*position:\s*fixed\s*!important/s],
+  ["Scrollable home screen", /#view\.wrap\s*\{[^}]*overflow-y:\s*auto\s*!important/s],
+  ["Scrollable secondary screens", /#page\s*\{[^}]*overflow-y:\s*auto\s*!important/s],
+  ["Fixed bottom navigation", /nav\s*\{[^}]*position:\s*fixed\s*!important[^}]*z-index:\s*220\s*!important/s],
 ]) {
   if (!pattern.test(mobileScrollFix)) fail(label + " rule is missing from the mobile scroll fix");
 }
