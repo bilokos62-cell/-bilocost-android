@@ -1789,7 +1789,7 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
     overflow-anchor: none !important;
     scroll-margin: 0 !important;
     padding-top: max(16px, env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   #page .pw > * {
@@ -1810,10 +1810,12 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
     transform: none !important;
   }
 
-  /* The app shell defines nav at z-index 130. Keep the page layer below it
-     but above the header so bottom navigation remains tappable on subpages. */
+  /* Reserve the fixed bottom-navigation band. #page is a sibling of .app,
+     so z-index alone cannot place the app's nav above this full-screen layer. */
   body > #page {
-    z-index: 120 !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)) !important;
   }
 
   #sheet,
