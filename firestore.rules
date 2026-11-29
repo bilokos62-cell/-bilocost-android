@@ -206,7 +206,7 @@ service cloud.firestore {
     match /adCampaignRequests/{requestId} {
       allow create: if signedIn()
         && request.resource.data.ownerId == request.auth.uid
-        && request.resource.data.status == "PENDING_REVIEW"
+        && request.resource.data.status in ["PENDING_REVIEW", "AWAITING_PAYMENT_CONFIRMATION"]
         && request.resource.data.title is string
         && request.resource.data.url is string
         && request.resource.data.url.matches("^https://.*");
