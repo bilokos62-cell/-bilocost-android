@@ -142,6 +142,7 @@ jobs:
           }
           EOF
           npx cap add android
+          python3 scripts/configure-android-window-insets.py
           # Match the native launch window to the Bilocost reference green before the WebView appears.
           python3 - <<'PY'
           from pathlib import Path
