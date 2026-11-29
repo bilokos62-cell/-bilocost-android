@@ -142,7 +142,7 @@ jobs:
           }
           EOF
           npx cap add android
-          # Match the native launch window to the Bilocost reference green before the WebView appears.
+          # Keep Android system bars neutral; do not paint the status bar green.
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
@@ -165,11 +165,11 @@ jobs:
           tree = ET.parse(styles)
           root = tree.getroot()
           settings = {
-              "android:windowBackground": "#073F30",
-              "android:statusBarColor": "#073F30",
-              "android:navigationBarColor": "#073F30",
-              "android:windowLightStatusBar": "false",
-              "android:windowLightNavigationBar": "false",
+              "android:windowBackground": "#FFFFFF",
+              "android:statusBarColor": "#FFFFFF",
+              "android:navigationBarColor": "#FFFFFF",
+              "android:windowLightStatusBar": "true",
+              "android:windowLightNavigationBar": "true",
           }
           # Capacitor switches from the launch theme to AppTheme.NoActionBar
           # as soon as the WebView starts. Apply the same system-bar colors to
