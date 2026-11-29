@@ -418,7 +418,9 @@
 /* Global readability correction for dark and light themes.
    Explicit foreground colors prevent inherited brand-green text from
    disappearing on dark surfaces and muted gray copy from fading out. */
-:root { color-scheme: light dark; }
+/* Native controls follow Bilocost's selected theme, not the device theme. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 body, .app, #view, #page, .wrap, .pw {
   color: var(--ink, #17231c) !important;
 }
@@ -426,51 +428,117 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 .usd, .empty, .helper, .supporting-text {
   opacity: 1 !important;
 }
+/* Device dark mode may style the app only when the app itself is not in light mode. */
 @media (prefers-color-scheme: dark) {
-  body, .app, #view, #page, .wrap, .pw {
+  :root:not([data-theme="light"]) body,
+  :root:not([data-theme="light"]) .app,
+  :root:not([data-theme="light"]) #view,
+  :root:not([data-theme="light"]) #page,
+  :root:not([data-theme="light"]) .wrap,
+  :root:not([data-theme="light"]) .pw {
     color: #f1f5f9 !important;
   }
-  p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
-  .usd, .empty, .helper, .supporting-text,
-  #view p, #view small, #view label, #view .sub, #view .meta,
-  #page p, #page small, #page label, #page .sub, #page .meta {
+  :root:not([data-theme="light"]) p,
+  :root:not([data-theme="light"]) small,
+  :root:not([data-theme="light"]) label,
+  :root:not([data-theme="light"]) .sub,
+  :root:not([data-theme="light"]) .meta,
+  :root:not([data-theme="light"]) .muted,
+  :root:not([data-theme="light"]) .hint,
+  :root:not([data-theme="light"]) .description,
+  :root:not([data-theme="light"]) .caption,
+  :root:not([data-theme="light"]) .usd,
+  :root:not([data-theme="light"]) .empty,
+  :root:not([data-theme="light"]) .helper,
+  :root:not([data-theme="light"]) .supporting-text,
+  :root:not([data-theme="light"]) #view p,
+  :root:not([data-theme="light"]) #view small,
+  :root:not([data-theme="light"]) #view label,
+  :root:not([data-theme="light"]) #view .sub,
+  :root:not([data-theme="light"]) #view .meta,
+  :root:not([data-theme="light"]) #page p,
+  :root:not([data-theme="light"]) #page small,
+  :root:not([data-theme="light"]) #page label,
+  :root:not([data-theme="light"]) #page .sub,
+  :root:not([data-theme="light"]) #page .meta {
     color: #cbd5e1 !important;
     opacity: 1 !important;
   }
-  h1, h2, h3, h4, h5, h6, strong, b,
-  #view h1, #view h2, #view h3, #view h4, #view strong, #view b,
-  #page h1, #page h2, #page h3, #page h4, #page strong, #page b {
+  :root:not([data-theme="light"]) h1,
+  :root:not([data-theme="light"]) h2,
+  :root:not([data-theme="light"]) h3,
+  :root:not([data-theme="light"]) h4,
+  :root:not([data-theme="light"]) h5,
+  :root:not([data-theme="light"]) h6,
+  :root:not([data-theme="light"]) strong,
+  :root:not([data-theme="light"]) b,
+  :root:not([data-theme="light"]) #view h1,
+  :root:not([data-theme="light"]) #view h2,
+  :root:not([data-theme="light"]) #view h3,
+  :root:not([data-theme="light"]) #view h4,
+  :root:not([data-theme="light"]) #view strong,
+  :root:not([data-theme="light"]) #view b,
+  :root:not([data-theme="light"]) #page h1,
+  :root:not([data-theme="light"]) #page h2,
+  :root:not([data-theme="light"]) #page h3,
+  :root:not([data-theme="light"]) #page h4,
+  :root:not([data-theme="light"]) #page strong,
+  :root:not([data-theme="light"]) #page b {
     color: #f8fafc !important;
     opacity: 1 !important;
   }
-  a:not(.btn):not(button) {
+  :root:not([data-theme="light"]) a:not(.btn):not(button) {
     color: #93e6b5 !important;
   }
-  .btn, button.btn, a.btn, .btn.ghost, .btn.alt,
-  #view .btn, #view button, #page .btn, #page button {
+  :root:not([data-theme="light"]) .btn,
+  :root:not([data-theme="light"]) button.btn,
+  :root:not([data-theme="light"]) a.btn,
+  :root:not([data-theme="light"]) .btn.ghost,
+  :root:not([data-theme="light"]) .btn.alt,
+  :root:not([data-theme="light"]) #view .btn,
+  :root:not([data-theme="light"]) #view button,
+  :root:not([data-theme="light"]) #page .btn,
+  :root:not([data-theme="light"]) #page button {
     opacity: 1 !important;
   }
-  .btn.ghost, a.btn.ghost, button.btn.ghost,
-  #view .btn.ghost, #page .btn.ghost {
+  :root:not([data-theme="light"]) .btn.ghost,
+  :root:not([data-theme="light"]) a.btn.ghost,
+  :root:not([data-theme="light"]) button.btn.ghost,
+  :root:not([data-theme="light"]) #view .btn.ghost,
+  :root:not([data-theme="light"]) #page .btn.ghost {
     color: #f8fafc !important;
     border-color: #34d399 !important;
     background: rgba(16, 185, 129, .12) !important;
   }
-  input, select, textarea,
-  input::placeholder, textarea::placeholder {
+  :root:not([data-theme="light"]) input,
+  :root:not([data-theme="light"]) select,
+  :root:not([data-theme="light"]) textarea,
+  :root:not([data-theme="light"]) input::placeholder,
+  :root:not([data-theme="light"]) textarea::placeholder {
     color: #f8fafc !important;
     opacity: 1 !important;
   }
-  input::placeholder, textarea::placeholder {
+  :root:not([data-theme="light"]) input::placeholder,
+  :root:not([data-theme="light"]) textarea::placeholder {
     color: #aab8c8 !important;
   }
-  .hero h1, .hero h2, .hero h3, .hero p, .hero small,
-  .hero span, .hero em, .hero strong {
+  :root:not([data-theme="light"]) .hero h1,
+  :root:not([data-theme="light"]) .hero h2,
+  :root:not([data-theme="light"]) .hero h3,
+  :root:not([data-theme="light"]) .hero p,
+  :root:not([data-theme="light"]) .hero small,
+  :root:not([data-theme="light"]) .hero span,
+  :root:not([data-theme="light"]) .hero em,
+  :root:not([data-theme="light"]) .hero strong {
     color: #ffffff !important;
     opacity: 1 !important;
   }
-  .hero .btn, .hero button, .hero a.btn,
-  .hero .btn *, .hero button *, .hero a.btn * {
+  :root:not([data-theme="light"]) .hero .btn,
+  :root:not([data-theme="light"]) .hero button,
+  :root:not([data-theme="light"]) .hero a.btn,
+  :root:not([data-theme="light"]) .hero .btn *,
+  :root:not([data-theme="light"]) .hero button *,
+  :root:not([data-theme="light"]) .hero a.btn * {
     color: #064e32 !important;
     background: #ffffff !important;
     border-color: #ffffff !important;
@@ -2072,4 +2140,129 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 :root[data-theme="dark"] #sheetBody .amount {
   color: #34d399 !important;
   -webkit-text-fill-color: #34d399 !important;
+}
+
+
+/* LIGHT THEME REGRESSION GUARD — scoped to the user's explicit light theme.
+   Device-level prefers-color-scheme rules above must never recolor light-mode
+   text or controls when the user has selected the white Bilocost appearance. */
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app,
+:root[data-theme="light"] #view,
+:root[data-theme="light"] #page,
+:root[data-theme="light"] .wrap,
+:root[data-theme="light"] .pw {
+  color: var(--ink, #17231c) !important;
+  background-color: var(--bg, #ffffff);
+}
+:root[data-theme="light"] #view p,
+:root[data-theme="light"] #view small,
+:root[data-theme="light"] #view label,
+:root[data-theme="light"] #view .sub,
+:root[data-theme="light"] #view .meta,
+:root[data-theme="light"] #view .muted,
+:root[data-theme="light"] #view .hint,
+:root[data-theme="light"] #view .usd,
+:root[data-theme="light"] #page p,
+:root[data-theme="light"] #page small,
+:root[data-theme="light"] #page label,
+:root[data-theme="light"] #page .sub,
+:root[data-theme="light"] #page .meta,
+:root[data-theme="light"] .sheet p,
+:root[data-theme="light"] .sheet small,
+:root[data-theme="light"] .sheet label,
+:root[data-theme="light"] [role="dialog"] p,
+:root[data-theme="light"] [role="dialog"] small,
+:root[data-theme="light"] [role="dialog"] label {
+  color: var(--mute, #5f6b63) !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view h1,
+:root[data-theme="light"] #view h2,
+:root[data-theme="light"] #view h3,
+:root[data-theme="light"] #view h4,
+:root[data-theme="light"] #view strong,
+:root[data-theme="light"] #view b,
+:root[data-theme="light"] #page h1,
+:root[data-theme="light"] #page h2,
+:root[data-theme="light"] #page h3,
+:root[data-theme="light"] #page h4,
+:root[data-theme="light"] .sheet h1,
+:root[data-theme="light"] .sheet h2,
+:root[data-theme="light"] .sheet h3,
+:root[data-theme="light"] [role="dialog"] h1,
+:root[data-theme="light"] [role="dialog"] h2,
+:root[data-theme="light"] [role="dialog"] h3 {
+  color: var(--ink, #17231c) !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view input,
+:root[data-theme="light"] #view select,
+:root[data-theme="light"] #view textarea,
+:root[data-theme="light"] #page input,
+:root[data-theme="light"] #page select,
+:root[data-theme="light"] #page textarea,
+:root[data-theme="light"] .sheet input,
+:root[data-theme="light"] .sheet select,
+:root[data-theme="light"] .sheet textarea,
+:root[data-theme="light"] [role="dialog"] input,
+:root[data-theme="light"] [role="dialog"] select,
+:root[data-theme="light"] [role="dialog"] textarea {
+  color: var(--ink, #17231c) !important;
+  background: var(--card, #ffffff) !important;
+  border-color: var(--line, #dce5df) !important;
+  -webkit-text-fill-color: var(--ink, #17231c) !important;
+}
+:root[data-theme="light"] #view input::placeholder,
+:root[data-theme="light"] #view textarea::placeholder,
+:root[data-theme="light"] #page input::placeholder,
+:root[data-theme="light"] #page textarea::placeholder,
+:root[data-theme="light"] .sheet input::placeholder,
+:root[data-theme="light"] .sheet textarea::placeholder {
+  color: var(--mute, #5f6b63) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--mute, #5f6b63) !important;
+}
+:root[data-theme="light"] #view .card,
+:root[data-theme="light"] #view .seller,
+:root[data-theme="light"] #view .safe,
+:root[data-theme="light"] #view .warn,
+:root[data-theme="light"] #view .sheet,
+:root[data-theme="light"] #view .bottom-sheet,
+:root[data-theme="light"] .sheet,
+:root[data-theme="light"] .bottom-sheet,
+:root[data-theme="light"] [role="dialog"],
+:root[data-theme="light"] [role="alertdialog"] {
+  color: var(--ink, #17231c) !important;
+  background-color: var(--card, #ffffff) !important;
+}
+:root[data-theme="light"] nav {
+  color: var(--ink, #17231c);
+  background-color: var(--bar, #ffffff);
+  border-color: var(--line, #dce5df);
+}
+:root[data-theme="light"] nav button:not(.plus) {
+  color: var(--mute, #5f6b63);
+}
+:root[data-theme="light"] nav button[aria-current="page"]:not(.plus) {
+  color: var(--pri, #087542);
+  background: var(--mint, #e8f5ed);
+}
+/* The hero is intentionally green: keep its white copy and white CTA intact. */
+:root[data-theme="light"] #view .hero h1,
+:root[data-theme="light"] #view .hero h2,
+:root[data-theme="light"] #view .hero h3,
+:root[data-theme="light"] #view .hero p,
+:root[data-theme="light"] #view .hero small,
+:root[data-theme="light"] #view .hero span:not(.btn),
+:root[data-theme="light"] #view .hero strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view .hero .btn,
+:root[data-theme="light"] #view .hero button,
+:root[data-theme="light"] #view .hero a.btn {
+  color: #075b35 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
 }
