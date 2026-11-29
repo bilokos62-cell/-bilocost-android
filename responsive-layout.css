@@ -1692,3 +1692,48 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 :root[data-theme="light"] #sheetBody {
   padding-bottom: max(32px, calc(32px + env(safe-area-inset-bottom, 0px))) !important;
 }
+
+
+/* Bilocost Android repair: keep Acheter/Louer directly under the fixed brand
+   header while the product feed remains the only moving home content. */
+@media (max-width: 699px) {
+  #view .tabs {
+    position: sticky !important;
+    top: calc(62px + env(safe-area-inset-top, 0px)) !important;
+    z-index: 90 !important;
+    display: flex !important;
+    background: var(--bar, #ffffff) !important;
+    border-bottom: 1px solid var(--line, #dce5e1) !important;
+    margin-top: 0 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    isolation: isolate !important;
+  }
+  #view .tabs > button {
+    flex: 1 1 50% !important;
+    min-height: 42px !important;
+  }
+}
+
+/* Restore legible foregrounds throughout the light storefront without
+   recoloring the green hero, action buttons, or branded price accents. */
+:root[data-theme="light"] #view h1,
+:root[data-theme="light"] #view h2,
+:root[data-theme="light"] #view h3,
+:root[data-theme="light"] #view h4,
+:root[data-theme="light"] #view .card b,
+:root[data-theme="light"] #view .card strong {
+  color: #17212b !important;
+  -webkit-text-fill-color: #17212b !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view p:not(.hero p),
+:root[data-theme="light"] #view small,
+:root[data-theme="light"] #view label,
+:root[data-theme="light"] #view .sub,
+:root[data-theme="light"] #view .muted,
+:root[data-theme="light"] #view .hint {
+  color: #536171 !important;
+  -webkit-text-fill-color: #536171 !important;
+  opacity: 1 !important;
+}
