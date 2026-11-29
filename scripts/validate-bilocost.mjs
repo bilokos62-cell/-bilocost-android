@@ -29,6 +29,19 @@ function fail(message) {
 if (!responsiveCss.includes("@media (min-width: 700px)")) fail("Responsive stylesheet is missing");
 if (!responsiveCss.includes("@media (min-width: 700px)") || !responsiveCss.includes("@media (min-width: 1100px)") || !responsiveCss.includes("grid-template-columns: repeat(5")) fail("Tablet and desktop responsive breakpoints are incomplete");
 
+const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION — SINGLE SCROLL OWNER");
+if (mobileScrollFixStart < 0) fail("Single-owner mobile scroll fix is missing");
+const mobileScrollFix = responsiveCss.slice(mobileScrollFixStart);
+for (const [label, pattern] of [
+  ["Mobile viewport lock", /html, body\\s*\\{[^}]*overflow:\\s*hidden\\s*!important/s],
+  ["Fixed app shell", /\\.app\\s*\\{[^}]*position:\\s*fixed\\s*!important/s],
+  ["Scrollable home screen", /#view\\.wrap\\s*\\{[^}]*overflow-y:\\s*auto\\s*!important/s],
+  ["Scrollable secondary screens", /#page\\s*\\{[^}]*overflow-y:\\s*auto\\s*!important/s],
+  ["Fixed bottom navigation", /nav\\s*\\{[^}]*position:\\s*fixed\\s*!important[^}]*z-index:\\s*220\\s*!important/s],
+]) {
+  if (!pattern.test(mobileScrollFix)) fail(label + " rule is missing from the mobile scroll fix");
+}
+
 const appMarker = html.indexOf("const CLOUD=");
 if (appMarker < 0) fail("main application script marker not found");
 
