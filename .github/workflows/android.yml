@@ -41,37 +41,6 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          # Correct the mobile header: keep wallet access inside the profile area.
-          responsive_css = """
-          /* Bilocost responsive header and text containment */
-          header { gap: 8px; min-width: 0; }
-          header .logo { flex: 0 0 auto; min-width: 0; }
-          header .logo b, header .logo small { white-space: nowrap; }
-          header > div:last-child { flex: 0 1 auto; min-width: 0; gap: 4px !important; }
-          header .ib { width: 34px; height: 34px; flex: 0 0 34px; }
-          header .commune { flex: 0 1 auto; min-width: 0; max-width: 104px; padding: 7px 8px; }
-          #view, #view * { min-width: 0; }
-          #view p, #view h1, #view h2, #view h3, #view small, #view b, #view span { overflow-wrap: anywhere; }
-          #view img { max-width: 100%; }
-          @media (max-width: 390px) {
-            header { padding: 10px 10px; gap: 5px; }
-            header .logo { gap: 6px; }
-            header .logo b { font-size: 18px; }
-            header .logo small { font-size: 8px; letter-spacing: .035em; }
-            header .commune { max-width: 34px; width: 34px; overflow: hidden; white-space: nowrap; padding: 7px; gap: 12px; }
-            header .commune #communeLbl { display: none; }
-          }
-          @media (max-width: 340px) {
-            header .logo img, header .logo .lg { width: 32px !important; height: 32px !important; }
-            header .logo b { font-size: 16px; }
-            header .logo small { font-size: 7px; }
-            header .ib { width: 32px; height: 32px; flex-basis: 32px; }
-          }
-          """
-          if "/* Bilocost responsive header and text containment */" not in html:
-              if "</style>" not in html:
-                  raise SystemExit("Stylesheet closing tag not found")
-              html = html.replace("</style>", responsive_css + "\n</style>", 1)
           marker = "const CLOUD="
           pos = html.find(marker)
           if pos < 0:
@@ -83,318 +52,138 @@ jobs:
           messaging = Path("messaging-fix.js").read_text(encoding="utf-8")
           services = Path("service-design.js").read_text(encoding="utf-8")
           delivery = Path("delivery-otp.js").read_text(encoding="utf-8")
-          geography = Path("geography-selector.js").read_text(encoding="utf-8")
-          listing_location = Path("listing-location.js").read_text(encoding="utf-8")
-          map_location = Path("map-location.js").read_text(encoding="utf-8")
-          ui_refinement = Path("ui-refinement.js").read_text(encoding="utf-8")
-          html = html[:script_end] + "\n" + messaging + "\n" + services + "\n" + delivery + "\n" + geography + "\n" + listing_location + "\n" + map_location + "\n" + ui_refinement + "\n" + html[script_end:]
-          Path("index.html").write_text(html, encoding="utf-8")
-          print("Messaging, services, and secure delivery OTP modules injected for Android.")
-          PY
+ ÕÈZ®Ëkºwµçkz»§Â+a…æş
+Ş§ûZŠWè­û¥–‹­¦ëP[™›ÚY[Û›HÙX•šY]È[™K‚ˆÜ™\Ûİ\˜Ù\ËØš[ØÛÜİX\ZXÛÛ‹šœÈİİËØš[ØÛÜİ[ØY\‹[ÙÛËšœÂˆ\İ\ÈİİËØš[ØÛÜİ[ØY\‹[ÙÛËšœÂˆÈ™\XÙHHYØXŞHÜ™Y[‹İšY[ÈÜ\ÚÚ]H™]ÈÚ]H˜]]™H[š[X][Û‹‚ˆ]ÛŒÈØÜš\ËÚ[š™XİX[™›ÚY\Ü\ÚœB‚‚ˆH˜[YNˆ[œİ[\[™[˜ÚY\Âˆ[ˆœH[œİ[‚ˆH˜[YNˆÛÛ™šYİ\™HØ\XÚ]Üˆ[™Y[™›ÚYˆ[ˆˆØ]ˆØ\XÚ]Ü‹˜ÛÛ™šYËšœÛÛˆ	ÑSÑ‰ÂˆÂˆ˜\Yˆ˜ÛÛK˜š[ØÛÜİ˜\‹ˆ˜\˜[YHˆš[ØÛÜİ‹ˆÙX‘\ˆˆİİÈ‚ˆBˆSÑ‚ˆœØ\Y[™›ÚYˆÈX]ÚH˜]]™H][˜ÚÚ[™İÈÈHš[ØÛÜİ™Y™\™[˜ÙHÜ™Y[ˆ™Y›Ü™HHÙX•šY]È\X\œË‚ˆ]ÛŒÈH	ÔIÂˆœ›ÛH]Xˆ[\Ü]ˆ[\Ü[™]™YK‘[[Y[™YH\ÈUˆ™\ÈH]
+˜[™›ÚYØ\ÜÜ˜ËÛXZ[‹Ü™\ÈŠBˆ˜[Y\ÈH™\ÈÈ˜[Y\È‚ˆ˜[Y\Ë›ZÙ\Š\™[ÏUYK^\İÛÚÏUYJBˆÛÛÜœÈH˜[Y\ÈÈ˜ÛÛÜœË[‚ˆÛÛÜœËÜš]Wİ^
+ˆˆŞ[™\œÚ[ÛHŒKŒˆ[˜ÛÙ[™ÏH]‹NÏ‚ˆ™\Ûİ\˜Ù\Ï‚ˆÛÛÜˆ˜[YOH˜š[ØÛÜİÛ][˜ÚİÚ]HˆÑ‘‘‘‘‘ØÛÛÜ‚ˆÛÛÜˆ˜[YOH˜š[ØÛÜİÛ][˜ÚØ›XÚÈˆÌMÌMÌMÏØÛÛÜ‚ˆÛÛÜˆ˜[YOH˜š[ØÛÜİÛ][˜ÚÙÜ™Y[ˆˆÌÍMØÛÛÜ‚ˆÜ™\Ûİ\˜Ù\Ï‚ˆˆˆ‹[˜ÛÙ[™ÏH]‹NŠBˆİ[\ÈH˜[Y\ÈÈœİ[\Ë[‚ˆYˆ›İİ[\Ëš\×Ùš[J
+N‚ˆ˜Z\ÙHŞ\İ[Q^]
+‘Ù[™\˜]Y[™›ÚYİ[\Ë[\ÈZ\ÜÚ[™ÈŠBˆ[™›ÚYHš‹ËÜØÚ[X\Ë˜[™›ÚY˜ÛÛKØ\ËÜ™\ËØ[™›ÚY‚ˆUœ™YÚ\İ\—Û˜[Y\ÜXÙJ˜[™›ÚY‹[™›ÚY
+Bˆ™YHHUœ\œÙJİ[\ÊBˆ›ÛİH™YK™Ù]›Ûİ
 
-      - name: Inject responsive tablet and desktop layout
-        run: python3 scripts/inject-responsive-layout.py
+BˆÙ][™ÜÈHÂˆ˜[™›ÚYÚ[™İĞ˜XÚÙÜ›İ[™ˆˆÌÌÑŒÌ‹ˆ˜[™›ÚYœİ]\Ğ˜\ÛÛÜˆˆˆÌÌÑŒÌ‹ˆ˜[™›ÚY›˜]šYØ][Û˜\ÛÛÜˆˆˆÌÌÑŒÌ‹ˆ˜[™›ÚYÚ[™İÓYÚİ]\Ğ˜\ˆˆ™˜[ÙH‹ˆ˜[™›ÚYÚ[™İÓYÚ˜]šYØ][Û˜\ˆˆ™˜[ÙH‹ˆBˆÈØ\XÚ]ÜˆİÚ]Ú\Èœ›ÛHH][˜Ú[YHÈ\[YK“›ĞXİ[Û˜\‚ˆÈ\ÈÛÛÛˆ\ÈHÙX•šY]Èİ\Ëˆ\HHØ[YHŞ\İ[KX˜\ˆÛÛÜœÈÂˆÈ“Õ[Y\ÎÈÚ[™Ú[™ÈÛ›HH][˜Ú[YHØ]\Ù\ÈH˜\ˆÈ™]™\‚ˆ[YWÛ˜[Y\ÈH
+\[YK“›ĞXİ[Û˜\“][˜Ú‹\[YK“›ĞXİ[Û˜\ˆŠBˆ›İ[™HÙ]
 
-      - name: Validate Bilocost source and integrations
-        run: npm run build
-      - name: Prepare web files
-        run: |
-          mkdir -p www/icons www/resources
-          cp index.html www/index.html
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("www/index.html")
-          html = p.read_text(encoding="utf-8")
-          old = "<p><b>Contact.</b> Le canal officiel de contact relatif aux donnÃ©es personnelles doit Ãªtre renseignÃ© et vÃ©rifiÃ© par Bilocost avant le lancement public.</p>"
-          new = "<p><b>Contact relatif aux donnÃ©es personnelles.</b> Pour exercer vos demandes dâ€™accÃ¨s, de correction ou de suppression, contactez Bilocost Ã  <a href=\"mailto:josephkanku007@gmail.com\">josephkanku007@gmail.com</a>. Les demandes sont traitÃ©es par le responsable de la plateforme.</p>"
-          if old in html:
-              html = html.replace(old, new, 1)
-          elif new not in html:
-              raise SystemExit("Privacy contact placeholder not found; refusing an incomplete privacy policy")
-          p.write_text(html, encoding="utf-8")
-          PY
-          cp responsive-layout.css www/responsive-layout.css
-          # The storefront references this local brand image; include it in the WebView bundle.
-          cp IMG-20261024-WA0000.jpg www/IMG-20261024-WA0000.jpg
-          cp IMG-20261024-WA0000~2.jpg www/IMG-20261024-WA0000~2.jpg
-          # Include optional PWA assets when present, so web and Android use the same source.
-          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest www/; fi
-          if [ -f sw.js ]; then cp sw.js www/; fi
-          if [ -d icons ]; then cp -R icons/. www/icons/; fi
-          # Fail early if an HTML-referenced local brand image is missing.
-          test -s www/IMG-20261024-WA0000.jpg
-          # Add the brand mark to the Android-only WebView bundle.
-          cp resources/bilocost-app-icon.jpg www/bilocost-loader-logo.jpg
-          test -s www/bilocost-loader-logo.jpg
-          # Replace the legacy green/video splash with the new white native animation.
-          python3 scripts/inject-android-splash.py
+Bˆ›Üˆ[YWÛ˜[YH[ˆ[YWÛ˜[Y\Î‚ˆ[YHH™^
+
+›ÙH›Üˆ›ÙH[ˆ›Ûİ™š[™[
+œİ[HŠHYˆ›ÙK™Ù]
+›˜[YHŠHOH[YWÛ˜[YJK›Û™JBˆYˆ[YH\È›Û™N‚ˆ˜Z\ÙHŞ\İ[Q^]
+ˆ“˜]]™H[™›ÚY[YHİ[YWÛ˜[Y_HØ\È›İ›İ[™ŠBˆ›İ[™˜Y
+[YWÛ˜[YJBˆ›Üˆ˜[YK˜[YH[ˆÙ][™ÜËš][\Ê
+N‚ˆ][HH™^
+
+›Üˆ[ˆ[YK™š[™[
+š][HŠHYˆ™Ù]
+›˜[YHŠHOH˜[YJK›Û™JBˆYˆ][H\È›Û™N‚ˆ][HHU”İX‘[[Y[
+[YKš][H‹È›˜[YHˆ˜[Y_JBˆ][K^H˜[YBˆYˆ›İ[™OHÙ]
+[YWÛ˜[Y\ÊN‚ˆ˜Z\ÙHŞ\İ[Q^]
+“][˜Ú[™[[YH[™›ÚY[Y\ÈÙ\™H›İ›İÛÛ™šYİ\™YŠBˆ™YKÜš]Jİ[\Ë[˜ÛÙ[™ÏH]‹N‹[ÙXÛ\˜][ÛUYJBˆUœ\œÙJİ[\ÊBˆBˆÈYHš\™X˜\ÙH[™›ÚYÛÛ™šYİ\˜][ÛˆÙ[™\˜]Y[ˆš\™X˜\ÙHÛÛœÛÛK‚ˆ\İ\ÈÛÛÙÛK\Ù\šXÙ\ËšœÛÛ‚ˆZÙ\ˆ\[™›ÚYØ\ˆÜÛÛÙÛK\Ù\šXÙ\ËšœÛÛˆ[™›ÚYØ\ÙÛÛÙÛK\Ù\šXÙ\ËšœÛÛ‚ˆÈ™YÚ\İ\ˆHÛÛÙÛHÙ\šXÙ\ÈÜ˜YHYÚ[ˆ[ˆHÙ[™\˜]YØ\XÚ]Üˆ›Ú™Xİ‚ˆ]ÛŒÈH	ÔIÂˆœ›ÛH]Xˆ[\Ü]ˆ›ÛİH]
+˜[™›ÚYØZ[™Ü˜YHŠBˆ\H]
+˜[™›ÚYØ\ØZ[™Ü˜YHŠBˆYˆ›İ›Ûİš\×Ùš[J
+HÜˆ›İ\š\×Ùš[J
+N‚ˆ˜Z\ÙHŞ\İ[Q^]
+‘Ù[™\˜]Y[™›ÚYÜ˜YHš[\ÈÙ\™H›İ›İ[™ŠBˆ^H›Ûİœ™XYİ^
+[˜ÛÙ[™ÏH]‹NŠBˆYˆ˜ÛÛK™ÛÛÙÛK™Û\Î™ÛÛÙÛK\Ù\šXÙ\Èˆ›İ[ˆ^‚ˆX\šÙ\ˆH™\[™[˜ÚY\ÈÈ‚ˆÜÈH^™š[™
+X\šÙ\ŠBˆYˆÜÈ‚ˆ˜Z\ÙHŞ\İ[Q^]
+Ûİ[›İš[™›ÛİÜ˜YH\[™[˜ÚY\È›ØÚÈŠBˆ[™H^™š[™
+ŸH‹ÜÊBˆYˆ[™‚ˆ˜Z\ÙHŞ\İ[Q^]
+Ûİ[›İÛÜÙH›ÛİÜ˜YH\[™[˜ÚY\È›ØÚÈŠBˆ^H^Î™[™H
+ÈˆÛ\ÜÜ]	ØÛÛK™ÛÛÙÛK™Û\Î™ÛÛÙÛK\Ù\šXÙ\Î	×ˆˆ
+È^Ù[™—Bˆ›ÛİÜš]Wİ^
+^[˜ÛÙ[™ÏH]‹NŠBˆ^H\œ™XYİ^
+[˜ÛÙ[™ÏH]‹NŠBˆYˆ˜ÛÛK™ÛÛÙÛK™Û\Ë™ÛÛÙÛK\Ù\šXÙ\Èˆ›İ[ˆ^‚ˆ^
+ÏH—˜\HYÚ[ˆ	ØÛÛK™ÛÛÙÛK™Û\Ë™ÛÛÙÛK\Ù\šXÙ\É×ˆ‚ˆ\Üš]Wİ^
+^[˜ÛÙ[™ÏH]‹NŠBˆB‚ˆH˜[YNˆ[œİ[š[ØÛÜİ][˜Ú\ˆXÛÛ‚ˆ[ˆˆ]ÛŒÈ[H\[œİ[K\]ZY][İÂˆ]ÛŒÈH	ÔIÂˆœ›ÛH]Xˆ[\Ü]ˆœ›ÛHS[\Ü[XYÙB‚ˆÛİ\˜ÙHH]
+œ™\Ûİ\˜Ù\ËØš[ØÛÜİX\ZXÛÛ‹šœÈŠBˆYˆ›İÛİ\˜ÙKš\×Ùš[J
+N‚ˆ˜Z\ÙHŞ\İ[Q^]
+š[ØÛÜİ\XÛÛˆ\ÈZ\ÜÚ[™Îˆ™\Ûİ\˜Ù\ËØš[ØÛÜİX\ZXÛÛ‹šœÈŠBˆœ›ÛHS[\Ü[XYÙK[XYÙQ˜]Ë[XYÙQš[\‚ˆ[XYÙHH[XYÙK›Ü[ŠÛİ\˜ÙJK˜ÛÛ™\
+”‘ĞˆŠBˆÈÛX[ˆHİÙÜ˜\Y›İ[™Y\Ü]X\™HYÙNˆ™\XÙHH›XÚÈÛÜ›™\‚ˆÈ˜XÚÙÜ›İ[™Ú]HØ[\Yš[ØÛÜİÜ™Y[‹[ˆ[X[X\ÈHÛÛİ\‹‚ˆËH[XYÙKœÚ^™BˆÚYHHZ[ŠË
+Bˆ[XYÙHH[XYÙK˜Ü›Ü
 
 
-      - name: Install dependencies
-        run: npm install
+Ë\ÚYJKËÌ‹
+\ÚYJKËÌ‹
+Ë\ÚYJKËÌŠÜÚYK
+\ÚYJKËÌŠÜÚYJJBˆ[XYÙHH[XYÙKœ™\Ú^™J
+LL
+K[XYÙK”™\Ø[\[™Ë“SÖ“ÔÊBˆ™ÈH[XYÙK™Ù]^[
 
-      - name: Configure Capacitor and add Android
-        run: |
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.bilocost.app",
-            "appName": "Bilocost",
-            "webDir": "www"
-          }
-          EOF
-          npx cap add android
-          # Match the native launch window to the Bilocost reference green before the WebView appears.
-          python3 - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          res = Path("android/app/src/main/res")
-          values = res / "values"
-          values.mkdir(parents=True, exist_ok=True)
-          colors = values / "colors.xml"
-          colors.write_text("""<?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <color name="bilocost_launch_white">#FFFFFF</color>
-              <color name="bilocost_launch_black">#171717</color>
-              <color name="bilocost_launch_green">#087542</color>
-          </resources>
-          """, encoding="utf-8")
-          styles = values / "styles.xml"
-          if not styles.is_file():
-              raise SystemExit("Generated Android styles.xml is missing")
-          android = "http://schemas.android.com/apk/res/android"
-          ET.register_namespace("android", android)
-          tree = ET.parse(styles)
-          root = tree.getroot()
-          settings = {
-              "android:windowBackground": "#073F30",
-              "android:statusBarColor": "#073F30",
-              "android:navigationBarColor": "#073F30",
-              "android:windowLightStatusBar": "false",
-              "android:windowLightNavigationBar": "false",
-          }
-          # Capacitor switches from the launch theme to AppTheme.NoActionBar
-          # as soon as the WebView starts. Apply the same system-bar colors to
-          # BOTH themes; changing only the launch theme causes the bar to revert.
-          theme_names = ("AppTheme.NoActionBarLaunch", "AppTheme.NoActionBar")
-          found = set()
-          for theme_name in theme_names:
-              theme = next((node for node in root.findall("style") if node.get("name") == theme_name), None)
-              if theme is None:
-                  raise SystemExit(f"Native Android theme {theme_name} was not found")
-              found.add(theme_name)
-              for name, value in settings.items():
-                  item = next((x for x in theme.findall("item") if x.get("name") == name), None)
-                  if item is None:
-                      item = ET.SubElement(theme, "item", {"name": name})
-                  item.text = value
-          if found != set(theme_names):
-              raise SystemExit("Launch and runtime Android themes were not both configured")
-          tree.write(styles, encoding="utf-8", xml_declaration=True)
-          ET.parse(styles)
-          PY
-          # Add the Firebase Android configuration generated in Firebase Console.
-          test -s google-services.json
-          mkdir -p android/app
-          cp google-services.json android/app/google-services.json
-          # Register the Google Services Gradle plugin in the generated Capacitor project.
-          python3 - <<'PY'
-          from pathlib import Path
-          root = Path("android/build.gradle")
-          app = Path("android/app/build.gradle")
-          if not root.is_file() or not app.is_file():
-              raise SystemExit("Generated Android Gradle files were not found")
-          text = root.read_text(encoding="utf-8")
-          if "com.google.gms:google-services" not in text:
-              marker = "dependencies {"
-              pos = text.find(marker)
-              if pos < 0:
-                  raise SystemExit("Could not find root Gradle dependencies block")
-              end = text.find("}", pos)
-              if end < 0:
-                  raise SystemExit("Could not close root Gradle dependencies block")
-              text = text[:end] + "    classpath 'com.google.gms:google-services:4.4.4'\n" + text[end:]
-              root.write_text(text, encoding="utf-8")
-          text = app.read_text(encoding="utf-8")
-          if "com.google.gms.google-services" not in text:
-              text += "\napply plugin: 'com.google.gms.google-services'\n"
-              app.write_text(text, encoding="utf-8")
-          PY
+LL‹LŠJBˆØØ[HHˆX\Ú×ÚHH[XYÙK›™]Ê“‹
+L
+œØØ[KL
+œØØ[JK
+Bˆ[XYÙQ˜]Ë‘˜]ÊX\Ú×ÚJKœ›İ[™YÜ™Xİ[™ÛJ
+L
+œØØ[KLKL
+œØØ[KLJK˜Y]\ÏLMÍŠœØØ[Kš[LMJBˆX\ÚÈHX\Ú×ÚKœ™\Ú^™J
+LL
+K[XYÙK”™\Ø[\[™Ë“SÖ“ÔÊBˆÛX[ˆH[XYÙK›™]Ê”‘ĞH‹
+LL
+K
+
+JBˆÛX[‹œ\İJ[XYÙK˜ÛÛ™\
+”‘ĞHŠK
+
+KX\ÚÊBˆÛX[ˆHÛX[‹™š[\Š[XYÙQš[\‹•[œÚ\œX\ÚÊ˜Y]\ÏLKŒK\˜Ù[LLMK™\ÚÛLÊJBˆÚ^™\ÈHÈ›YHšHÌ‹HM‹HŒMHŒNLŸBˆ˜\ÙHH]
+˜[™›ÚYØ\ÜÜ˜ËÛXZ[‹Ü™\ÈŠBˆ›Üˆ[œÚ]K[ˆÚ^™\Ëš][\Ê
+N‚ˆ›Û\ˆH˜\ÙHÈˆ›Z\X\^Ù[œÚ]_H‚ˆ›Û\‹›ZÙ\Š\™[ÏUYK^\İÛÚÏUYJBˆXÛÛˆHÛX[‹œ™\Ú^™J
+
+K[XYÙK”™\Ø[\[™Ë“SÖ“ÔÊBˆXÛÛ‹œØ]™J›Û\ˆÈšX×Û][˜Ú\‹œ™È‹Ü[Z^™OUYJBˆXÛÛ‹œØ]™J›Û\ˆÈšX×Û][˜Ú\—Ü›İ[™œ™È‹Ü[Z^™OUYJBˆÈ™[[İ™HY\]™HS]Ûİ[˜[˜XÚÈÈH[™›ÚY›Ø›İYˆ]ÂˆÈ›Ü™YÜ›İ[™˜]ØX›H\È[˜]˜Z[X›HÛˆH\Xİ[\ˆ[™›ÚYZ[‚ˆY\]™HH˜\ÙHÈ›Z\X\X[YK]Œˆ‚ˆYˆY\]™K™^\İÊ
+N‚ˆ›Üˆ˜[YH[ˆ
+šX×Û][˜Ú\‹[‹šX×Û][˜Ú\—Ü›İ[™[ŠN‚ˆ
+Y\]™HÈ˜[YJK[›[šÊZ\ÜÚ[™×ÛÚÏUYJBˆBˆ]ÛŒÈH	ÔIÂˆ[\Ü[™]™YK‘[[Y[™YH\ÈUˆœ›ÛH]Xˆ[\Ü]ˆX[šY™\İH]
+˜[™›ÚYØ\ÜÜ˜ËÛXZ[‹Ğ[™›ÚYX[šY™\İ[ŠBˆ[™›ÚYÛœÈHš‹ËÜØÚ[X\Ë˜[™›ÚY˜ÛÛKØ\ËÜ™\ËØ[™›ÚY‚ˆUœ™YÚ\İ\—Û˜[Y\ÜXÙJ˜[™›ÚY‹[™›ÚYÛœÊBˆ™YHHUœ\œÙJX[šY™\İ
+Bˆ\XØ][ÛˆH™YK™Ù]›Ûİ
 
-      - name: Install Bilocost launcher icon
-        run: |
-          python3 -m pip install --quiet Pillow
-          python3 - <<'PY'
-          from pathlib import Path
-          from PIL import Image
+K™š[™
+˜\XØ][ÛˆŠBˆYˆ\XØ][Ûˆ\È›Û™N‚ˆ˜Z\ÙHŞ\İ[Q^]
+[™›ÚYX[šY™\İ[\È›È\XØ][Ûˆ[[Y[ŠBˆ\XØ][Û‹œÙ]
+ˆŞŞØ[™›ÚYÛœß__ZXÛÛˆ‹Z\X\ÚX×Û][˜Ú\ˆŠBˆ\XØ][Û‹œÙ]
+ˆŞŞØ[™›ÚYÛœß__\›İ[™XÛÛˆ‹Z\X\ÚX×Û][˜Ú\—Ü›İ[™ŠBˆY[Ø—ÛY]HH\XØ][Û‹™š[™
+›Y]KY]VĞ[™›ÚY›˜[YOIØÛÛK™ÛÛÙÛK˜[™›ÚY™Û\Ë˜YËTPĞUSÓ—ÒQ	×H‹È˜[™›ÚYˆ[™›ÚYÛœßJBˆYˆY[Ø—ÛY]H\È›Û™N‚ˆY[Ø—ÛY]HHU”İX‘[[Y[
+\XØ][Û‹›Y]KY]HŠBˆY[Ø—ÛY]KœÙ]
+ˆŞŞØ[™›ÚYÛœß__[˜[YH‹˜ÛÛK™ÛÛÙÛK˜[™›ÚY™Û\Ë˜YËTPĞUSÓ—ÒQŠBˆY[Ø—ÛY]KœÙ]
+ˆŞŞØ[™›ÚYÛœß__]˜[YH‹˜ØKX\\X‹LÎMMŒNNMMŒÌÍÍLLMÌLÈŠBˆ™YKÜš]JX[šY™\İ[˜ÛÙ[™ÏH]‹N‹[ÙXÛ\˜][ÛUYJBˆUœ\œÙJX[šY™\İ
+BˆB‚ˆH˜[YNˆŞ[˜ÈØ\XÚ]Ü‚ˆ[ˆœØ\Ş[˜È[™›ÚY‚ˆH˜[YNˆ\Hš]˜XŞKYš\œİ[™›ÚYš[HXØÙ\ÜÂˆ[ˆˆ]ÛŒÈH	ÔIÂˆœ›ÛH]Xˆ[\Ü]ˆ[\Ü[™]™YK‘[[Y[™YH\ÈU‚ˆX[šY™\İH]
+˜[™›ÚYØ\ÜÜ˜ËÛXZ[‹Ğ[™›ÚYX[šY™\İ[ŠBˆYˆ›İX[šY™\İš\×Ùš[J
+N‚ˆ˜Z\ÙHŞ\İ[Q^]
+[™›ÚYX[šY™\İ›İ›İ[™Y\ˆØ\XÚ]ÜˆŞ[˜ÈŠBˆ[™›ÚYHš‹ËÜØÚ[X\Ë˜[™›ÚY˜ÛÛKØ\ËÜ™\ËØ[™›ÚY‚ˆUœ™YÚ\İ\—Û˜[Y\ÜXÙJ˜[™›ÚY‹[™›ÚY
+Bˆ™YHHUœ\œÙJX[šY™\İ
+Bˆ›ÛİH™YK™Ù]›Ûİ
 
-          source = Path("resources/bilocost-app-icon.jpg")
-          if not source.is_file():
-              raise SystemExit("Bilocost app icon is missing: resources/bilocost-app-icon.jpg")
-          from PIL import Image, ImageDraw, ImageFilter
-          image = Image.open(source).convert("RGB")
-          # Clean the photographed rounded-square edge: replace the black corner
-          # background with a sampled Bilocost green, then antialias the contour.
-          w, h = image.size
-          side = min(w, h)
-          image = image.crop(((w-side)//2, (h-side)//2, (w-side)//2+side, (h-side)//2+side))
-          image = image.resize((1024, 1024), Image.Resampling.LANCZOS)
-          bg = image.getpixel((512, 12))
-          scale = 4
-          mask_hi = Image.new("L", (1024*scale, 1024*scale), 0)
-          ImageDraw.Draw(mask_hi).rounded_rectangle((0, 0, 1024*scale-1, 1024*scale-1), radius=176*scale, fill=255)
-          mask = mask_hi.resize((1024, 1024), Image.Resampling.LANCZOS)
-          clean = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
-          clean.paste(image.convert("RGBA"), (0, 0), mask)
-          clean = clean.filter(ImageFilter.UnsharpMask(radius=1.1, percent=115, threshold=3))
-          sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
-          base = Path("android/app/src/main/res")
-          for density, px in sizes.items():
-              folder = base / f"mipmap-{density}"
-              folder.mkdir(parents=True, exist_ok=True)
-              icon = clean.resize((px, px), Image.Resampling.LANCZOS)
-              icon.save(folder / "ic_launcher.png", optimize=True)
-              icon.save(folder / "ic_launcher_round.png", optimize=True)
-          # Remove adaptive XML that could fall back to the Android robot if its
-          # foreground drawable is unavailable on a particular Android build.
-          adaptive = base / "mipmap-anydpi-v26"
-          if adaptive.exists():
-              for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
-                  (adaptive / name).unlink(missing_ok=True)
-          PY
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          android_ns = "http://schemas.android.com/apk/res/android"
-          ET.register_namespace("android", android_ns)
-          tree = ET.parse(manifest)
-          application = tree.getroot().find("application")
-          if application is None:
-              raise SystemExit("AndroidManifest.xml has no <application> element")
-          application.set(f"{{{android_ns}}}icon", "@mipmap/ic_launcher")
-          application.set(f"{{{android_ns}}}roundIcon", "@mipmap/ic_launcher_round")
-          admob_meta = application.find("meta-data[@android:name='com.google.android.gms.ads.APPLICATION_ID']", {"android": android_ns})
-          if admob_meta is None:
-              admob_meta = ET.SubElement(application, "meta-data")
-          admob_meta.set(f"{{{android_ns}}}name", "com.google.android.gms.ads.APPLICATION_ID")
-          admob_meta.set(f"{{{android_ns}}}value", "ca-app-pub-3940256099942544~3347511713")
-          tree.write(manifest, encoding="utf-8", xml_declaration=True)
-          ET.parse(manifest)
-          PY
+Bˆ›ØÚÙYHÂˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹”‘PQÑVT“SÔÕÔQÑH‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹•Ô’UWÑVT“SÔÕÔQÑH‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹“PSQÑWÑVT“SÔÕÔQÑH‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹”‘PQÓQQPWÒSPQÑTÈ‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹”‘PQÓQQPWÕ’QSÈ‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹”‘PQÓQQPWĞUQSÈ‹ˆ˜[™›ÚYœ\›Z\ÜÚ[Û‹”‘PQÓQQPWÕ’TÕPSÕTÑT—ÔÑSPÕQ‹ˆBˆ™[[İ™YH×Bˆ›Üˆ›ÙH[ˆ\İ
+›Ûİ
+N‚ˆYˆ›ÙKYË™[™İÚ]
+\Ù\Ë\\›Z\ÜÚ[ÛˆŠHÜˆ›ÙKYË™[™İÚ]
+\Ù\Ë\\›Z\ÜÚ[Û‹\ÙËLŒÈŠN‚ˆ˜[YHH›ÙK™Ù]
+ˆŞŞØ[™›ÚY__[˜[YHŠBˆYˆ˜[YH[ˆ›ØÚÙY‚ˆ›Ûİœ™[[İ™J›ÙJBˆ™[[İ™Y˜\[™
+˜[YJBˆÈ›Ü™YÜ›İ[™[Û›HØØ][ÛˆXØÙ\ÜÎˆH\™]™\ˆ™\]Y\İÈ˜XÚÙÜ›İ[™ØØ][Û‹‚ˆ›Üˆ\›Z\ÜÚ[Ûˆ[ˆ
+˜[™›ÚYœ\›Z\ÜÚ[Û‹PĞÑTÔ×ĞÓĞT”ÑWÓĞĞUSÓˆ‹˜[™›ÚYœ\›Z\ÜÚ[Û‹PĞÑTÔ×Ñ’S‘WÓĞĞUSÓˆŠN‚ˆYˆ›İ[J›ÙKYË™[™İÚ]
+\Ù\Ë\\›Z\ÜÚ[ÛˆŠH[™›ÙK™Ù]
+ˆŞŞØ[™›ÚY__[˜[YHŠHOH\›Z\ÜÚ[Ûˆ›Üˆ›ÙH[ˆ›Ûİ
+N‚ˆ›ÙHHU‘[[Y[
+\Ù\Ë\\›Z\ÜÚ[ÛˆŠBˆ›ÙKœÙ]
+ˆŞŞØ[™›ÚY__[˜[YH‹\›Z\ÜÚ[ÛŠBˆ›Ûİš[œÙ\
+›ÙJBˆ™YKÜš]JX[šY™\İ[˜ÛÙ[™ÏH]‹N‹[ÙXÛ\˜][ÛUYJBˆUœ\œÙJX[šY™\İ
+Bˆ™[XZ[š[™ÈH×Bˆ›Üˆ›ÙH[ˆ›Ûİ‚ˆYˆ›ÙKYË™[™İÚ]
+\Ù\Ë\\›Z\ÜÚ[ÛˆŠHÜˆ›ÙKYË™[™İÚ]
+\Ù\Ë\\›Z\ÜÚ[Û‹\ÙËLŒÈŠN‚ˆ˜[YHH›ÙK™Ù]
+ˆŞŞØ[™›ÚY__[˜[YHŠBˆYˆ˜[YH[ˆ›ØÚÙY‚ˆ™[XZ[š[™Ë˜\[™
+˜[YJBˆYˆ™[XZ[š[™Î‚ˆ˜Z\ÙHŞ\İ[Q^]
+œ›ØYYYXKÜİÜ˜YÙH\›Z\ÜÚ[ÛœÈ™[XZ[ˆˆ
+È‹‹š›Ú[Š™[XZ[š[™ÊJBˆš[
+”š]˜XŞKYš\œİš[HXØÙ\ÜÈ\YYˆ™[[İ™Yœ›ØY\›Z\ÜÚ[ÛœÎˆ‹™[[İ™YÜˆ››Û™H™\Ù[ŠBˆš[
+•\Ù\‹\Ù[XİYš[\ÈÛÛ[YH›İYÚ[™›ÚY	ÜÈŞ\İ[HØİ[Y[ÜİÈXÚÙ\‹ˆŠBˆB‚ˆH˜[YNˆZ[TÂˆ[ˆˆÙ[™›ÚYˆÚ[Ù
+ŞÜ˜Y]ÂˆÈ\ÙHHÛX[\ˆš[˜\H\İšX][Ûˆœ›ÛHH\™XİÜ˜YHÑ‹‚ˆÈHY˜][Ù\šXÙ\Ë™Ü˜YK›Ü™È™Y\™Xİİ\œ™[H™]\›œÈ[Y[İ]ËÍL‚ˆ]ÛŒÈH	ÔIÂˆœ›ÛH]Xˆ[\Ü]ˆH]
+™Ü˜YKİÜ˜\\‹ÙÜ˜YK]Ü˜\\‹œ›Ü\Y\ÈŠBˆYˆ›İš\×Ùš[J
+N‚ˆ˜Z\ÙHŞ\İ[Q^]
+‘Ü˜YHÜ˜\\ˆ›Ü\Y\Èš[H\ÈZ\ÜÚ[™ÈŠBˆ[™\ÈHÛ[™H›Üˆ[™H[ˆœ™XYİ^
 
-      - name: Sync Capacitor
-        run: npx cap sync android
-
-      - name: Apply privacy-first Android file access
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          if not manifest.is_file():
-              raise SystemExit("Android manifest not found after Capacitor sync")
-          android = "http://schemas.android.com/apk/res/android"
-          ET.register_namespace("android", android)
-          tree = ET.parse(manifest)
-          root = tree.getroot()
-          blocked = {
-              "android.permission.READ_EXTERNAL_STORAGE",
-              "android.permission.WRITE_EXTERNAL_STORAGE",
-              "android.permission.MANAGE_EXTERNAL_STORAGE",
-              "android.permission.READ_MEDIA_IMAGES",
-              "android.permission.READ_MEDIA_VIDEO",
-              "android.permission.READ_MEDIA_AUDIO",
-              "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
-          }
-          removed = []
-          for node in list(root):
-              if node.tag.endswith("uses-permission") or node.tag.endswith("uses-permission-sdk-23"):
-                  name = node.get(f"{{{android}}}name")
-                  if name in blocked:
-                      root.remove(node)
-                      removed.append(name)
-          # Foreground-only location access: the app never requests background location.
-          for permission in ("android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"):
-              if not any(node.tag.endswith("uses-permission") and node.get(f"{{{android}}}name") == permission for node in root):
-                  node = ET.Element("uses-permission")
-                  node.set(f"{{{android}}}name", permission)
-                  root.insert(0, node)
-          tree.write(manifest, encoding="utf-8", xml_declaration=True)
-          ET.parse(manifest)
-          remaining = []
-          for node in root:
-              if node.tag.endswith("uses-permission") or node.tag.endswith("uses-permission-sdk-23"):
-                  name = node.get(f"{{{android}}}name")
-                  if name in blocked:
-                      remaining.append(name)
-          if remaining:
-              raise SystemExit("Broad media/storage permissions remain: " + ", ".join(remaining))
-          print("Privacy-first file access applied. Removed broad permissions:", removed or "none present")
-          print("User-selected files continue through Android's system document/photo picker.")
-          PY
-
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          # Use the smaller binary distribution from the direct Gradle CDN.
-          # The default services.gradle.org redirect currently returns timeouts/504.
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("gradle/wrapper/gradle-wrapper.properties")
-          if not p.is_file():
-              raise SystemExit("Gradle wrapper properties file is missing")
-          lines = [line for line in p.read_text().splitlines()
-                   if not line.startswith("distributionUrl=")
-                   and not line.startswith("networkTimeout=")]
-          lines += [
-              "distributionUrl=https\\://mirrors.aliyun.com/gradle/distributions/v8.11.1/gradle-8.11.1-bin.zip",
-              "networkTimeout=120000",
-          ]
-          p.write_text("\n".join(lines) + "\n")
-          print("Gradle wrapper configured to use the Aliyun Gradle distribution mirror with 120s timeout.")
-          PY
-          # Prefer independent Maven Central mirrors to bypass transient 504 responses
-          # from the default Maven Central -> GitHub artifact redirect.
-          mkdir -p "$HOME/.gradle/init.d"
-          cat > "$HOME/.gradle/init.d/bilocost-maven-mirrors.gradle" <<'GRADLE'
-          allprojects {
-              repositories {
-                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
-                  maven { url = uri("https://maven.aliyun.com/repository/central") }
-              }
-          }
-          GRADLE
-          for attempt in 1 2 3; do
-            if ./gradlew --no-daemon assembleDebug; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Gradle build attempt $attempt failed; retrying in 20 seconds..."
-              sleep 20
-            fi
-          done
-          echo "Gradle build failed after 3 attempts."
-          exit 1
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Bilocost-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Prepare stable APK filename
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Bilocost-Android.apk
-
-      - name: Publish Android beta APK download
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-beta
-          name: Bilocost Android beta
-          prerelease: true
-          make_latest: false
-          overwrite_files: true
-          files: Bilocost-Android.apk
+KœÜ][™\Ê
+BˆYˆ›İ[™Kœİ\İÚ]
+™\İšX][Û•\›HŠBˆ[™›İ[™Kœİ\İÚ]
+›™]ÛÜšÕ[Y[İ]HŠWBˆ[™\È
+ÏHÂˆ™\İšX][Û•\›Z×‹ËÛZ\œ›ÜœË˜[^][‹˜ÛÛKÙÜ˜YKÙ\İšX][ÛœËİŒLKŒKÙÜ˜YKNŒLKŒKXš[‹š\‹ˆ›™]ÛÜšÕ[Y[İ]LLŒ‹ˆBˆÜš]Wİ^
+—ˆ‹š›Ú[Š[™\ÊH
+È—ˆŠBˆš[
+‘Ü˜YHÜ˜\\ˆÛÛ™šYİ\™YÈ\ÙHH[^][ˆÜ˜YH\İšX][ÛˆZ\œ›ÜˆÚ]LŒÈ[Y[İ]ˆŠBˆBˆÈ™Y™\ˆ[™\[™[X]™[ˆÙ[˜[Z\œ›ÜœÈÈ\\ÜÈ˜[œÚY[L™\ÜÛœÙ\ÂˆÈœ›ÛHHY˜][X]™[ˆÙ[˜[OˆÚ]Xˆ\Y˜Xİ™Y\™Xİ‚ˆZÙ\ˆ\‰ÓQKË™Ü˜YKÚ[š]™‚ˆØ]ˆ‰ÓQKË™Ü˜YKÚ[š]™Øš[ØÛÜİ[X]™[‹[Z\œ›ÜœË™Ü˜YHˆ	ÑÔQIÂˆ[›Ú™XİÈÂˆ™\ÜÚ]ÜšY\ÈÂˆX]™[ˆÈ\›H\šJšÎ‹ËÛX]™[‹XÙ[˜[œİÜ˜YÙKYİÛ›ØY™ÛÛÙÛX\\Ë˜ÛÛKÛX]™[Œ‹ÈŠHBˆX]™[ˆÈ\›H\šJšÎ‹ËÛX]™[‹˜[^][‹˜ÛÛKÜ™\ÜÚ]ÜKØÙ[˜[ŠHBˆBˆBˆÔQBˆ›Üˆ][\[ˆHˆÎÈÂˆYˆ‹ÙÜ˜Y]ÈK[›ËYY[[Ûˆ\ÜÙ[X›QXYÎÈ[‚ˆ^]ˆšBˆYˆÈ‰][\ˆ[ÈNÈ[‚ˆXÚÈ‘Ü˜YHZ[][\	][\˜Z[YÈ™]Z[™È[ˆŒÙXÛÛ™Ë‹‹ˆ‚ˆÛY\ŒˆšBˆÛ™BˆXÚÈ‘Ü˜YHZ[˜Z[YY\ˆÈ][\Ëˆ‚ˆ^]B‚ˆH˜[YNˆ\ØYTÂˆ\Ù\ÎˆXİ[ÛœËİ\ØYX\Y˜XİˆÚ]‚ˆ˜[YNˆš[ØÛÜİP[™›ÚYPTÂˆ]ˆ[™›ÚYØ\ØZ[Ûİ]]ËØ\ËÙXYËØ\YXYË˜\Â‚ˆH˜[YNˆ™\\™HİX›HTÈš[[˜[YBˆYˆÚ]X‹™]™[Û˜[YHOH	Ü\Ú	È	‰ˆÚ]X‹œ™YˆOH	Ü™YœËÚXYËÛXZ[‰Âˆ[ˆÜ[™›ÚYØ\ØZ[Ûİ]]ËØ\ËÙXYËØ\YXYË˜\Èš[ØÛÜİP[™›ÚY˜\Â‚ˆH˜[YNˆX›\Ú[™›ÚY™]HTÈİÛ›ØYˆYˆÚ]X‹™]™[Û˜[YHOH	Ü\Ú	È	‰ˆÚ]X‹œ™YˆOH	Ü™YœËÚXYËÛXZ[‰Âˆ\Ù\ÎˆÛÙ›ÜËØXİ[Û‹YÚ\™[X\ÙPŒ‚ˆÚ]‚ˆY×Û˜[YNˆ[™›ÚYX™]Bˆ˜[YNˆš[ØÛÜİ[™›ÚY™]Bˆ™\™[X\ÙNˆYBˆXZÙWÛ]\İˆ˜[ÙBˆİ™\Üš]WÙš[\ÎˆYBˆš[\Îˆš[ØÛÜİP[™›ÚY˜\Â
