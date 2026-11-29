@@ -106,7 +106,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
    if(snap.empty){$("list").textContent="Aucun dossier en attente.";return;}
    $("list").innerHTML=snap.docs.map(doc=>{
     const d=doc.data(), title=d.title||d.name||d.fullName||d.ownerName||"Dossier "+doc.id;
-    const details=[d.ownerId&&("UID : "+d.ownerId),d.email,d.category,d.commune,d.phone,d.url,d.submittedAt&&"Soumis : "+(d.submittedAt.toDate?d.submittedAt.toDate().toLocaleString("fr-FR"):"")].filter(Boolean).join(" • ");
+    const details=[d.ownerId&&("UID : "+d.ownerId),d.email,d.category,d.commune,d.phone,d.url,d.durationDays&&("Durée : "+d.durationDays+" jours"),d.amountUSD!=null&&("Montant : "+d.amountUSD+" USD"),d.slot&&("Emplacement : "+(d.slot==="slot1"?"1":d.slot==="slot2"?"2":"1 + 2")),d.paymentMethod&&("Paiement : "+d.paymentMethod),d.paymentReference&&("Référence : "+d.paymentReference),d.submittedAt&&"Soumis : "+(d.submittedAt.toDate?d.submittedAt.toDate().toLocaleString("fr-FR"):"")].filter(Boolean).join(" • ");
     return '<article class="item"><div><h3>'+esc(title)+'</h3><div class="meta">'+esc(details||("Référence : "+doc.id))+'</div><div class="meta" style="margin-top:6px">ID : '+esc(doc.id)+'</div></div><div class="actions"><button data-action="approve" data-id="'+esc(doc.id)+'">Approuver</button><button class="reject" data-action="reject" data-id="'+esc(doc.id)+'">Refuser</button></div></article>';
    }).join("");
   }catch(e){$("list").innerHTML='<p class="error">Lecture refusée ou indisponible : '+esc(e.message)+'</p>';}
@@ -124,8 +124,17 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
    if(currentTab==="services"){patch.status=approve?"ACTIVE":"REJECTED";if(approve)patch.expiresAt=firebase.firestore.Timestamp.fromDate(new Date(Date.now()+30*86400000));}
    if(currentTab==="rentals")patch.status=approve?"BOOKABLE":"REJECTED";
    if(currentTab==="ads"){
+    const snap=await ref.get(),data=snap.data()||{};
     patch.status=approve?"APPROVED":"REJECTED";
-    if(approve){const data=(await ref.get()).data();const slot=window.prompt("Emplacement publicitaire : slot1 ou slot2","slot1");if(!["slot1","slot2"].includes(slot))throw new Error("Emplacement invalide; opération annulée.");await db.collection("ads").add({title:data.title||"Publicité",description:data.description||"",url:data.url,slot,image:data.image||"",status:"ACTIVE",createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    if(approve){
+     const days=Number(data.durationDays),slot=data.slot;
+     if(![7,15,30].includes(days))throw new Error("Durée publicitaire invalide; activation annulée.");
+     if(!["slot1","slot2","both"].includes(slot))throw new Error("Emplacement publicitaire invalide; activation annulée.");
+     if(data.paymentStatus!=="PENDING_CONFIRMATION"||!data.paymentReference||!data.paymentMethod)throw new Error("Paiement non documenté; activation refusée.");
+     const endsAt=firebase.firestore.Timestamp.fromDate(new Date(Date.now()+days*86400000));
+     await db.collection("ads").add({ownerId:data.ownerId,title:data.title||"Publicité",description:data.description||"",url:data.url,slot,durationDays:days,amountUSD:Number(data.amountUSD)||0,paymentMethod:data.paymentMethod,paymentReference:data.paymentReference,image:data.image||"",status:"ACTIVE",startsAt:firebase.firestore.FieldValue.serverTimestamp(),endsAt,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+     patch.paymentStatus="CONFIRMED";patch.activatedAt=firebase.firestore.FieldValue.serverTimestamp();patch.endsAt=endsAt;
+    }
    }
    await ref.update(patch);await load();
   }catch(e){window.alert("Action non effectuée : "+e.message);}
