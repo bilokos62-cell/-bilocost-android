@@ -38,7 +38,7 @@ for (const [label, pattern] of [
   ["Scrollable home screen", /#view\.wrap\s*\{[^}]*overflow-y:\s*auto\s*!important/s],
   ["Scrollable secondary screens", /#page\s*\{[^}]*overflow-y:\s*auto\s*!important/s],
   ["Fixed bottom navigation", /nav\s*\{[^}]*position:\s*fixed\s*!important[^}]*z-index:\s*220\s*!important/s],
-  ["Secondary page stays below navigation", /body\s*>\s*#page\s*\{[^}]*z-index:\s*120\s*!important/s],
+  ["Secondary page reserves the fixed navigation band", /body\s*>\s*#page\s*\{[^}]*bottom:\s*calc\(76px[^}]*height:\s*calc\(100dvh/s],
 ]) {
   if (!pattern.test(mobileScrollFix)) fail(label + " rule is missing from the mobile scroll fix");
 }
