@@ -2266,3 +2266,63 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+
+
+/* BILOCOST MOBILE TEXT FLOW — final shared rule for web and Android.
+   Flex/grid children may shrink; readable text wraps instead of escaping cards.
+   Does not alter the existing scroll containers, colors, or component design. */
+#view, #page, #page .pw, #sheetBody, #auth, .sheet > div {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#view *, #page *, #sheetBody *, #auth *, .sheet > div * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#view :is(p, h1, h2, h3, h4, h5, h6, small, label, a, button, strong, b, em, li, dt, dd),
+#page :is(p, h1, h2, h3, h4, h5, h6, small, label, a, button, strong, b, em, li, dt, dd),
+#sheetBody :is(p, h1, h2, h3, h4, h5, h6, small, label, a, button, strong, b, em, li, dt, dd),
+#auth :is(p, h1, h2, h3, h4, h5, h6, small, label, a, button, strong, b, em, li, dt, dd),
+.sheet > div :is(p, h1, h2, h3, h4, h5, h6, small, label, a, button, strong, b, em, li, dt, dd) {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  hyphens: auto;
+}
+#view :is(.grid, .cg, .tiles, .stats),
+#page :is(.grid, .cg, .tiles, .stats),
+#sheetBody :is(.grid, .cg, .tiles, .stats) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#view img, #page img, #sheetBody img, #auth img { max-width: 100%; }
+@media (max-width: 360px) {
+  #view.wrap { padding-left: 12px !important; padding-right: 12px !important; }
+  #page .pw { padding-left: 12px !important; padding-right: 12px !important; }
+  #view :is(.grid, .cg), #page :is(.grid, .cg) { gap: 8px !important; }
+}
+
+/* MOBILE HEADER — keep every action inside the viewport on narrow phones. */
+@media (max-width: 390px) {
+  header { gap: 5px !important; padding: 10px 10px !important; min-width: 0 !important; }
+  header .logo { flex: 0 1 auto !important; min-width: 0 !important; gap: 6px !important; }
+  header .logo img, header .logo .lg { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; }
+  header .logo b { font-size: 18px !important; white-space: nowrap !important; }
+  header .logo small { font-size: 8px !important; letter-spacing: .035em !important; white-space: nowrap !important; }
+  header > div:last-child { flex: 0 1 auto !important; min-width: 0 !important; gap: 4px !important; }
+  header .commune { width: 34px !important; min-width: 34px !important; max-width: 34px !important; height: 34px !important; padding: 7px !important; gap: 0 !important; overflow: hidden !important; white-space: nowrap !important; }
+  header .commune #communeLbl { display: none !important; }
+  header .ib { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+  header .av { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+@media (max-width: 350px) {
+  header { gap: 3px !important; padding-inline: 8px !important; }
+  header .logo { gap: 5px !important; }
+  header .logo img, header .logo .lg { width: 30px !important; height: 30px !important; flex-basis: 30px !important; }
+  header .logo b { font-size: 16px !important; }
+  header .logo small { font-size: 7px !important; }
+  header > div:last-child { gap: 3px !important; }
+  header .commune { width: 30px !important; min-width: 30px !important; max-width: 30px !important; height: 30px !important; }
+  header .ib, header .av { width: 30px !important; height: 30px !important; flex-basis: 30px !important; }
+}
