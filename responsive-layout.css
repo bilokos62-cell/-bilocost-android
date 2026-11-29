@@ -418,7 +418,9 @@
 /* Global readability correction for dark and light themes.
    Explicit foreground colors prevent inherited brand-green text from
    disappearing on dark surfaces and muted gray copy from fading out. */
-:root { color-scheme: light dark; }
+/* Native controls follow Bilocost's selected theme, not the device theme. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 body, .app, #view, #page, .wrap, .pw {
   color: var(--ink, #17231c) !important;
 }
@@ -426,51 +428,117 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 .usd, .empty, .helper, .supporting-text {
   opacity: 1 !important;
 }
+/* Device dark mode may style the app only when the app itself is not in light mode. */
 @media (prefers-color-scheme: dark) {
-  body, .app, #view, #page, .wrap, .pw {
+  :root:not([data-theme="light"]) body,
+  :root:not([data-theme="light"]) .app,
+  :root:not([data-theme="light"]) #view,
+  :root:not([data-theme="light"]) #page,
+  :root:not([data-theme="light"]) .wrap,
+  :root:not([data-theme="light"]) .pw {
     color: #f1f5f9 !important;
   }
-  p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
-  .usd, .empty, .helper, .supporting-text,
-  #view p, #view small, #view label, #view .sub, #view .meta,
-  #page p, #page small, #page label, #page .sub, #page .meta {
+  :root:not([data-theme="light"]) p,
+  :root:not([data-theme="light"]) small,
+  :root:not([data-theme="light"]) label,
+  :root:not([data-theme="light"]) .sub,
+  :root:not([data-theme="light"]) .meta,
+  :root:not([data-theme="light"]) .muted,
+  :root:not([data-theme="light"]) .hint,
+  :root:not([data-theme="light"]) .description,
+  :root:not([data-theme="light"]) .caption,
+  :root:not([data-theme="light"]) .usd,
+  :root:not([data-theme="light"]) .empty,
+  :root:not([data-theme="light"]) .helper,
+  :root:not([data-theme="light"]) .supporting-text,
+  :root:not([data-theme="light"]) #view p,
+  :root:not([data-theme="light"]) #view small,
+  :root:not([data-theme="light"]) #view label,
+  :root:not([data-theme="light"]) #view .sub,
+  :root:not([data-theme="light"]) #view .meta,
+  :root:not([data-theme="light"]) #page p,
+  :root:not([data-theme="light"]) #page small,
+  :root:not([data-theme="light"]) #page label,
+  :root:not([data-theme="light"]) #page .sub,
+  :root:not([data-theme="light"]) #page .meta {
     color: #cbd5e1 !important;
     opacity: 1 !important;
   }
-  h1, h2, h3, h4, h5, h6, strong, b,
-  #view h1, #view h2, #view h3, #view h4, #view strong, #view b,
-  #page h1, #page h2, #page h3, #page h4, #page strong, #page b {
+  :root:not([data-theme="light"]) h1,
+  :root:not([data-theme="light"]) h2,
+  :root:not([data-theme="light"]) h3,
+  :root:not([data-theme="light"]) h4,
+  :root:not([data-theme="light"]) h5,
+  :root:not([data-theme="light"]) h6,
+  :root:not([data-theme="light"]) strong,
+  :root:not([data-theme="light"]) b,
+  :root:not([data-theme="light"]) #view h1,
+  :root:not([data-theme="light"]) #view h2,
+  :root:not([data-theme="light"]) #view h3,
+  :root:not([data-theme="light"]) #view h4,
+  :root:not([data-theme="light"]) #view strong,
+  :root:not([data-theme="light"]) #view b,
+  :root:not([data-theme="light"]) #page h1,
+  :root:not([data-theme="light"]) #page h2,
+  :root:not([data-theme="light"]) #page h3,
+  :root:not([data-theme="light"]) #page h4,
+  :root:not([data-theme="light"]) #page strong,
+  :root:not([data-theme="light"]) #page b {
     color: #f8fafc !important;
     opacity: 1 !important;
   }
-  a:not(.btn):not(button) {
+  :root:not([data-theme="light"]) a:not(.btn):not(button) {
     color: #93e6b5 !important;
   }
-  .btn, button.btn, a.btn, .btn.ghost, .btn.alt,
-  #view .btn, #view button, #page .btn, #page button {
+  :root:not([data-theme="light"]) .btn,
+  :root:not([data-theme="light"]) button.btn,
+  :root:not([data-theme="light"]) a.btn,
+  :root:not([data-theme="light"]) .btn.ghost,
+  :root:not([data-theme="light"]) .btn.alt,
+  :root:not([data-theme="light"]) #view .btn,
+  :root:not([data-theme="light"]) #view button,
+  :root:not([data-theme="light"]) #page .btn,
+  :root:not([data-theme="light"]) #page button {
     opacity: 1 !important;
   }
-  .btn.ghost, a.btn.ghost, button.btn.ghost,
-  #view .btn.ghost, #page .btn.ghost {
+  :root:not([data-theme="light"]) .btn.ghost,
+  :root:not([data-theme="light"]) a.btn.ghost,
+  :root:not([data-theme="light"]) button.btn.ghost,
+  :root:not([data-theme="light"]) #view .btn.ghost,
+  :root:not([data-theme="light"]) #page .btn.ghost {
     color: #f8fafc !important;
     border-color: #34d399 !important;
     background: rgba(16, 185, 129, .12) !important;
   }
-  input, select, textarea,
-  input::placeholder, textarea::placeholder {
+  :root:not([data-theme="light"]) input,
+  :root:not([data-theme="light"]) select,
+  :root:not([data-theme="light"]) textarea,
+  :root:not([data-theme="light"]) input::placeholder,
+  :root:not([data-theme="light"]) textarea::placeholder {
     color: #f8fafc !important;
     opacity: 1 !important;
   }
-  input::placeholder, textarea::placeholder {
+  :root:not([data-theme="light"]) input::placeholder,
+  :root:not([data-theme="light"]) textarea::placeholder {
     color: #aab8c8 !important;
   }
-  .hero h1, .hero h2, .hero h3, .hero p, .hero small,
-  .hero span, .hero em, .hero strong {
+  :root:not([data-theme="light"]) .hero h1,
+  :root:not([data-theme="light"]) .hero h2,
+  :root:not([data-theme="light"]) .hero h3,
+  :root:not([data-theme="light"]) .hero p,
+  :root:not([data-theme="light"]) .hero small,
+  :root:not([data-theme="light"]) .hero span,
+  :root:not([data-theme="light"]) .hero em,
+  :root:not([data-theme="light"]) .hero strong {
     color: #ffffff !important;
     opacity: 1 !important;
   }
-  .hero .btn, .hero button, .hero a.btn,
-  .hero .btn *, .hero button *, .hero a.btn * {
+  :root:not([data-theme="light"]) .hero .btn,
+  :root:not([data-theme="light"]) .hero button,
+  :root:not([data-theme="light"]) .hero a.btn,
+  :root:not([data-theme="light"]) .hero .btn *,
+  :root:not([data-theme="light"]) .hero button *,
+  :root:not([data-theme="light"]) .hero a.btn * {
     color: #064e32 !important;
     background: #ffffff !important;
     border-color: #ffffff !important;
