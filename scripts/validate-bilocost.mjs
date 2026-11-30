@@ -29,15 +29,9 @@ function fail(message) {
 if (!responsiveCss.includes("@media (min-width: 700px)")) fail("Responsive stylesheet is missing");
 if (!html.includes('<div id="homeModeBar" aria-label="Mode du marché" hidden></div>')) fail("Home mode selector must live outside the scrolling catalogue");
 if (!html.includes('modeBar.innerHTML=modeMatch[1]') || !html.includes('html=html.slice(modeMatch[0].length)')) fail("Home render must extract Acheter/Louer controls into the fixed mode bar");
-if (!responsiveCss.includes("#homeModeBar") || responsiveCss.includes("#view .tabs") && responsiveCss.slice(responsiveCss.lastIndexOf("The home mode selector is rendered outside")).includes("#view .tabs")) fail("Fixed home mode bar CSS is incomplete or sticky tabs were reintroduced");
-if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261130-home-modebar-02"')) fail("Home mode bar stylesheet cache key was not refreshed");
-if (!responsiveCss.includes("#view .tabs") || !/\.tabs\s*\{[^}]*position:\s*sticky\s*!important/s.test(responsiveCss.slice(responsiveCss.lastIndexOf("2026-11-30 mobile scroll contract")))) fail("Acheter/Louer tabs must remain sticky while the home listing scrolls");
+if (!responsiveCss.includes("#homeModeBar") || !responsiveCss.includes("#homeModeBar[hidden]")) fail("Fixed home mode bar CSS is incomplete");
 if (responsiveCss.includes("Settings and account screens: keep the document scrollable on phones")) fail("Conflicting legacy document-scroll override must stay removed");
-const tabsContract = responsiveCss.slice(responsiveCss.lastIndexOf("2026-11-30 mobile scroll contract"));
-if (!/\.tabs\s*\{[^}]*z-index:\s*2147483000\s*!important/s.test(tabsContract)) fail("Acheter/Louer tabs stacking order is not protected against moving listing content");
-if (!/#view\.wrap\s*\{[^}]*isolation:\s*isolate\s*!important/s.test(tabsContract)) fail("Home scroll pane must isolate its stacking context");
-if (!/\.tabs\s*\{[^}]*transform:\s*translateZ\(0\)\s*!important/s.test(tabsContract)) fail("Acheter/Louer tabs compositor layer is missing");
-if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261130-mobile-scroll-fix-01"')) fail("Responsive stylesheet cache key was not refreshed");
+if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261130-home-modebar-02"')) fail("Home mode bar stylesheet cache key was not refreshed");
 if (!responsiveCss.includes("@media (min-width: 700px)") || !responsiveCss.includes("@media (min-width: 1100px)") || !responsiveCss.includes("grid-template-columns: repeat(5")) fail("Tablet and desktop responsive breakpoints are incomplete");
 
 const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION — SINGLE SCROLL OWNER");
