@@ -401,6 +401,11 @@ button.seller{background:var(--card);color:inherit}button.pm{width:100%;text-ali
  .app>nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:130!important;flex:none!important}
  #page{position:fixed!important;inset:0!important;z-index:150!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
 }
+#homeModeBar{display:none;flex:0 0 auto;position:relative;z-index:190;width:100%;box-sizing:border-box;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line);isolation:isolate}
+#homeModeBar:not([hidden]){display:block}
+#homeModeBar .tabs{position:relative!important;top:auto!important;z-index:auto!important;margin:0!important;padding:8px 0!important;background:var(--bg)!important;isolation:auto!important;transform:none!important;-webkit-transform:none!important}
+#homeModeBar .tabs button{min-height:44px!important;flex:1 1 50%!important}
+@media(max-width:699px){.app>#homeModeBar{display:block;flex:0 0 auto}.app>#homeModeBar[hidden]{display:none!important}#view.wrap{min-height:0!important;flex:1 1 auto!important;height:0!important;overflow-y:auto!important}}
 </style>
 </head>
 <body>
@@ -409,6 +414,7 @@ button.seller{background:var(--card);color:inherit}button.pm{width:100%;text-ali
   <div class="logo"><img class="lg" width="38" height="38" alt=""><div><b>Bilocost</b><small>ACHAT À BAS PRIX</small></div></div>
   <div style="display:flex;gap:8px;align-items:center"><button class="commune" id="communeBtn" aria-label="Choisir la commune"><svg class="i" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span id="communeLbl">Kinshasa</span> ▾</button><button class="ib" data-t="search" aria-label="Rechercher" title="Rechercher"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="ib" data-go="favs" aria-label="Favoris"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button><button class="ib" data-go="cart" aria-label="Panier"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="dot" id="cc" style="display:none"></b></button><button class="av sm" id="hav" data-t="me" aria-label="Profil"></button></div>
 </header>
+<div id="homeModeBar" aria-label="Mode du marché" hidden></div>
 <main id="view" class="wrap"><div class="empty" style="margin:24px 0">Chargement de Bilocost…</div></main>
 <nav aria-label="Navigation principale"><div>
   <button data-t="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button>
@@ -720,6 +726,14 @@ function render(){
  let html="";
  try{const view=V[S.tab];if(typeof view!=="function")throw new Error("Écran inconnu : "+S.tab);html=view()}
  catch(e){console.error("Bilocost render error",e);const msg=String(e&&e.message||e);$("#view").innerHTML='<section class="warn" style="margin:20px 0"><b>Impossible d’afficher cet écran.</b><p style="margin:8px 0">'+esc(msg)+'</p><button class="btn" onclick="location.reload()">Réessayer</button></section>';return}
+ const modeBar=$("#homeModeBar");
+ if(modeBar){
+  if(S.tab==="home"){
+   const modeMatch=html.match(/^\s*(<div class="tabs" style="margin-top:0">[\s\S]*?<\/div>)/);
+   if(modeMatch){modeBar.innerHTML=modeMatch[1];html=html.slice(modeMatch[0].length);modeBar.hidden=false;}
+   else{modeBar.innerHTML="";modeBar.hidden=true;}
+  }else{modeBar.innerHTML="";modeBar.hidden=true;}
+ }
  $("#view").innerHTML=html;
  const svf=$("#svf");if(svf)svf.onchange=e=>{S.sPhotos=[];if(e.target.files[0])readPhoto(e.target.files[0],600,u=>{S.sPhotos=[u];const p=$("#svphoto");if(p)p.innerHTML=`<img src="${u}" alt="Aperçu" style="width:100px;height:100px;object-fit:cover;border-radius:12px">`})};
  document.querySelectorAll("nav button").forEach(b=>b.dataset.t===S.tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
