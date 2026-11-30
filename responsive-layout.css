@@ -1795,30 +1795,31 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
 }
 
 
-/* 2026-11-30 mobile scroll contract: keep the home mode selector above moving listings. */
+/* The home mode selector is rendered outside #view, so catalogue scrolling
+   cannot move it or paint listing content over it. */
 @media (max-width: 699px) {
-  /* One isolated stacking context prevents transformed listing cards/text
-     from painting over the fixed-looking home selector during touch scrolling. */
-  #view.wrap {
+  #homeModeBar {
+    display: block !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 190 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 16px !important;
+    background: var(--bg) !important;
+    border-bottom: 1px solid var(--line) !important;
     isolation: isolate !important;
   }
-  #view .tabs {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 2147483000 !important;
-    margin-top: 0 !important;
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-    background: var(--bg, #ffffff) !important;
-    opacity: 1 !important;
-    isolation: isolate !important;
-    transform: translateZ(0) !important;
-    -webkit-transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-    -webkit-backface-visibility: hidden !important;
+  #homeModeBar[hidden] { display: none !important; }
+  #homeModeBar .tabs {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+    margin: 0 !important;
+    padding: 8px 0 !important;
+    background: var(--bg) !important;
+    transform: none !important;
+    -webkit-transform: none !important;
   }
-  #view .tabs button {
-    min-height: 44px !important;
-  }
+  #homeModeBar .tabs button { min-height: 44px !important; flex: 1 1 50% !important; }
 }
