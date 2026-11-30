@@ -732,7 +732,8 @@ async function reelBoostRequest(id){
   toast("Demande de boost enregistrée. Le tarif et le paiement seront confirmés avant activation.");
  }catch(e){toast("Demande de boost impossible : "+(e.code||"erreur Firebase"))}
 }
-function render(){
+function render(preserveScroll=false){
+  const viewEl=$("#view"),savedScrollTop=preserveScroll&&viewEl?viewEl.scrollTop:0;
  let html="";
  try{const view=V[S.tab];if(typeof view!=="function")throw new Error("Écran inconnu : "+S.tab);html=view()}
  catch(e){console.error("Bilocost render error",e);const msg=String(e&&e.message||e);$("#view").innerHTML='<section class="warn" style="margin:20px 0"><b>Impossible d’afficher cet écran.</b><p style="margin:8px 0">'+esc(msg)+'</p><button class="btn" onclick="location.reload()">Réessayer</button></section>';return}
@@ -745,6 +746,7 @@ function render(){
   }else{modeBar.innerHTML="";modeBar.hidden=true;}
  }
  $("#view").innerHTML=html;
+ if(preserveScroll&&viewEl)viewEl.scrollTop=savedScrollTop;
  const svf=$("#svf");if(svf)svf.onchange=e=>{S.sPhotos=[];if(e.target.files[0])readPhoto(e.target.files[0],600,u=>{S.sPhotos=[u];const p=$("#svphoto");if(p)p.innerHTML=`<img src="${u}" alt="Aperçu" style="width:100px;height:100px;object-fit:cover;border-radius:12px">`})};
  document.querySelectorAll("nav button").forEach(b=>b.dataset.t===S.tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  $("#communeLbl").textContent=S.commune;
@@ -1000,11 +1002,11 @@ async function bootCloud(){
   const unsub=F.onSnapshot(F.query(F.collection(db,"items"),F.orderBy("createdAt","desc"),F.limit(200)),s=>{
    S.cloudError="";S.allItems=s.docs.map(mapItem);applyItems();
    if(!firstDone){firstDone=true;clearTimeout(firstTimer);cloudReady=true;resolve()}
-   if(cloudReady){render();tryDeep();if(S.stack.length)renderPage()}
+   if(cloudReady){render(true);tryDeep();if(S.stack.length)renderPage()}
   },e=>{
    S.cloudError="Impossible de lire les annonces : "+(e.code||e.message||"accès refusé");
    if(!firstDone){firstDone=true;clearTimeout(firstTimer);reject(e)}
-   else{render();toast("Lecture des annonces impossible")}
+   else{render(true);toast("Lecture des annonces impossible")}
   });
   cloudUnsubs.push(unsub);
   firstTimer=setTimeout(()=>{if(!firstDone){firstDone=true;reject(new Error("Le serveur met trop de temps à répondre."))}},20000);
@@ -1018,17 +1020,17 @@ async function bootCloud(){
   return
  }
  if(generation!==cloudGeneration)return;
- cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"services"),F.where("status","==","ACTIVE"),F.limit(100)),s=>{S.services=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="services")render()},()=>{}));
- cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"ads"),F.where("status","==","ACTIVE"),F.limit(50)),s=>{S.ads=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="home"||S.tab==="ads")render()},()=>{}));
- cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"events"),F.orderBy("startAt","asc"),F.limit(100)),s=>{S.events=s.docs.map(d=>{const x=d.data();return{id:d.id,title:x.title,desc:x.description||"",type:x.type,startAt:x.startAt,endAt:x.endAt,commune:x.commune,spot:x.spot||"",sellerId:x.sellerId,sellerName:x.sellerName,w:x.sellerPhone||"",p:x.photos||[]}});render();if(S.stack.length)renderPage();tryDeep()},()=>{}));
- cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"rentalListings"),F.where("status","==","BOOKABLE"),F.limit(100)),s=>{S.rentals=s.docs.map(d=>{const x=d.data();return{id:d.id,t:x.title,cat:x.category,d:x.description||"",cond:x.condition||"",priceDay:x.priceDay,priceWeek:x.priceWeek||0,priceMonth:x.priceMonth||0,minDays:x.minDays||1,maxDays:x.maxDays||0,deposit:x.deposit,declaredValue:x.declaredValue||0,commune:x.commune,p:x.photos||[],owner:x.ownerName||"",ownerId:x.ownerId,ownerKyc:x.ownerKycStatus||"NOT_STARTED",blocked:x.blocked||[],handover:x.handover||""}});render()},e=>{S.cloudError="Locations indisponibles : "+(e.code||e.message||"accès refusé");render()}));
+ cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"services"),F.where("status","==","ACTIVE"),F.limit(100)),s=>{S.services=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="services")render(true)},()=>{}));
+ cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"ads"),F.where("status","==","ACTIVE"),F.limit(50)),s=>{S.ads=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="home"||S.tab==="ads")render(true)},()=>{}));
+ cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"events"),F.orderBy("startAt","asc"),F.limit(100)),s=>{S.events=s.docs.map(d=>{const x=d.data();return{id:d.id,title:x.title,desc:x.description||"",type:x.type,startAt:x.startAt,endAt:x.endAt,commune:x.commune,spot:x.spot||"",sellerId:x.sellerId,sellerName:x.sellerName,w:x.sellerPhone||"",p:x.photos||[]}});render(true);if(S.stack.length)renderPage();tryDeep()},()=>{}));
+ cloudUnsubs.push(F.onSnapshot(F.query(F.collection(db,"rentalListings"),F.where("status","==","BOOKABLE"),F.limit(100)),s=>{S.rentals=s.docs.map(d=>{const x=d.data();return{id:d.id,t:x.title,cat:x.category,d:x.description||"",cond:x.condition||"",priceDay:x.priceDay,priceWeek:x.priceWeek||0,priceMonth:x.priceMonth||0,minDays:x.minDays||1,maxDays:x.maxDays||0,deposit:x.deposit,declaredValue:x.declaredValue||0,commune:x.commune,p:x.photos||[],owner:x.ownerName||"",ownerId:x.ownerId,ownerKyc:x.ownerKycStatus||"NOT_STARTED",blocked:x.blocked||[],handover:x.handover||""}});render(true)},e=>{S.cloudError="Locations indisponibles : "+(e.code||e.message||"accès refusé");render(true)}));
  cloudUnsubs.push(A.onAuthStateChanged(auth,async u=>{
   if(S.unChats){S.unChats();S.unChats=null}if(S.unRentMine){S.unRentMine();S.unRentMine=null}
   if(u){
    try{S.user=await loadProfile(u)}catch(e){toast("Profil indisponible");S.user=null}
    S.auth=null;showAuth();applyItems();
    S.unRentMine=F.onSnapshot(F.query(F.collection(db,"rentalListings"),F.where("ownerId","==",u.uid)),q=>{S.rdrafts=q.docs.map(d=>{const x=d.data();return{id:d.id,t:x.title,cat:x.category,d:x.description,cond:x.condition,priceDay:x.priceDay,priceWeek:x.priceWeek,priceMonth:x.priceMonth,minDays:x.minDays,maxDays:x.maxDays,deposit:x.deposit,declaredValue:x.declaredValue,commune:x.commune,handover:x.handover,serial:x.serial,authorized:x.authorized,rulesAccepted:x.rulesAccepted,p:x.photos||[],status:x.status}});if(S.stack.length&&S.stack[S.stack.length-1].n==="rentmine")renderPage()},e=>{S.cloudError="Impossible de charger vos brouillons de location : "+(e.code||"accès refusé");render()});
-   S.unChats=F.onSnapshot(F.query(F.collection(db,"chats"),F.where("participants","array-contains",u.uid)),s=>{S.chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.updatedAt&&b.updatedAt.seconds)||0)-((a.updatedAt&&a.updatedAt.seconds)||0));render()},()=>{})
+   S.unChats=F.onSnapshot(F.query(F.collection(db,"chats"),F.where("participants","array-contains",u.uid)),s=>{S.chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.updatedAt&&b.updatedAt.seconds)||0)-((a.updatedAt&&a.updatedAt.seconds)||0));render(true)},()=>{})
   }else{S.user=null;S.chats=[];S.rdrafts=[];applyItems();close_();if(S.stack.length)closePage()}
   render();if(S.stack.length)renderPage()
  }));
