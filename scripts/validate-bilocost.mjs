@@ -27,6 +27,11 @@ function fail(message) {
 }
 
 if (!responsiveCss.includes("@media (min-width: 700px)")) fail("Responsive stylesheet is missing");
+if (!html.includes('<div id="homeModeBar" aria-label="Mode du marché" hidden></div>')) fail("Home mode selector must live outside the scrolling catalogue");
+if (!html.includes('modeBar.innerHTML=modeMatch[1]') || !html.includes('html=html.slice(modeMatch[0].length)')) fail("Home render must extract Acheter/Louer controls into the fixed mode bar");
+if (!responsiveCss.includes("#homeModeBar") || !responsiveCss.includes("#homeModeBar[hidden]")) fail("Fixed home mode bar CSS is incomplete");
+if (responsiveCss.includes("Settings and account screens: keep the document scrollable on phones")) fail("Conflicting legacy document-scroll override must stay removed");
+if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261130-home-modebar-02"')) fail("Home mode bar stylesheet cache key was not refreshed");
 if (!responsiveCss.includes("@media (min-width: 700px)") || !responsiveCss.includes("@media (min-width: 1100px)") || !responsiveCss.includes("grid-template-columns: repeat(5")) fail("Tablet and desktop responsive breakpoints are incomplete");
 
 const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION — SINGLE SCROLL OWNER");
