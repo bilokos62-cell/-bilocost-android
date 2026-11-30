@@ -27,6 +27,8 @@ function fail(message) {
 }
 
 if (!responsiveCss.includes("@media (min-width: 700px)")) fail("Responsive stylesheet is missing");
+if (!responsiveCss.includes("#view .tabs") || !/\.tabs\s*\{[^}]*position:\s*sticky\s*!important/s.test(responsiveCss.slice(responsiveCss.lastIndexOf("2026-11-30 mobile scroll contract")))) fail("Acheter/Louer tabs must remain sticky while the home listing scrolls");
+if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261130-mobile-scroll-fix-01"')) fail("Responsive stylesheet cache key was not refreshed");
 if (!responsiveCss.includes("@media (min-width: 700px)") || !responsiveCss.includes("@media (min-width: 1100px)") || !responsiveCss.includes("grid-template-columns: repeat(5")) fail("Tablet and desktop responsive breakpoints are incomplete");
 
 const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION — SINGLE SCROLL OWNER");
