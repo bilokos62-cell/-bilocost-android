@@ -1,0 +1,32 @@
+name: Validate Bilocost Typesense search
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'functions/**'
+      - 'scripts/validate-bilocost.mjs'
+      - 'package.json'
+      - '.github/workflows/typesense-search-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate existing Bilocost source
+        run: npm run build
+      - name: Install Cloud Functions dependencies
+        working-directory: functions
+        run: npm install --omit=dev
+      - name: Check Cloud Functions syntax
+        working-directory: functions
+        run: |
+          node --check index.js
+          node --check typesense-search.js

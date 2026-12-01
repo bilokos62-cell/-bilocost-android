@@ -349,3 +349,6 @@ exports.provisionDeveloperAdmin = onCall({ maxInstances: 1 }, async request => {
     message: "Compte administrateur configuré. Actualisez votre session pour appliquer les droits."
   };
 });
+
+// Optional Typesense-backed marketplace search and Firestore synchronization.
+Object.assign(exports, require("./typesense-search"));
