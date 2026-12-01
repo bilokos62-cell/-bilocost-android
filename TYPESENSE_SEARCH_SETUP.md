@@ -25,7 +25,15 @@ Set the secret with Firebase CLI before deploying Functions:
 firebase functions:secrets:set TYPESENSE_API_KEY --project bilocost-a8136
 ```
 
-Set the non-secret parameters in the Functions environment configuration used by the deployment environment. Do not commit credentials or a populated `.env` file.
+Set the non-secret parameters in `functions/.env.bilocost-a8136` (this file must remain local and must never be committed):
+
+```dotenv
+TYPESENSE_HOST=your-cluster-host
+TYPESENSE_PORT=443
+TYPESENSE_PROTOCOL=https
+```
+
+The host is the cluster hostname only, without `https://` or a path. For GitHub Actions deployment, provide the same values through protected repository secrets/variables and create this environment file in the workflow before running `firebase deploy`. Do not print the secret in workflow logs or commit a populated `.env` file.
 
 ## Functions added
 
