@@ -349,3 +349,6 @@ exports.provisionDeveloperAdmin = onCall({ maxInstances: 1 }, async request => {
     message: "Compte administrateur configuré. Actualisez votre session pour appliquer les droits."
   };
 });
+
+// Telegram admin notifications and secure bot configuration.
+Object.assign(exports, require("./telegram-security"));
