@@ -64,6 +64,30 @@ jobs:
           }
           /* Keep the services empty-state invitation visible; its collapsed copy was removed in PR #106. */
           #view img { max-width: 100%; }
+
+          /* Product catalogue: enforce complete, undistorted product photos in Hosting.
+             The legacy .ph img rule uses object-fit:cover; this higher-specificity
+             override makes the entire uploaded photo visible on every viewport. */
+          #view .grid > .card > .ph {
+            position: relative !important;
+            display: block !important;
+            width: 100% !important;
+            aspect-ratio: 4 / 3 !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+          }
+          #view .grid > .card > .ph > img {
+            position: absolute !important;
+            inset: 0 !important;
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            object-fit: contain !important;
+            object-position: center center !important;
+            padding: 8px !important;
+            box-sizing: border-box !important;
+          }
           @media (max-width: 390px) {
             header { padding: 10px 10px; gap: 5px; }
             header .logo { gap: 6px; }
