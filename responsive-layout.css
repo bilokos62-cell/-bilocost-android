@@ -1823,3 +1823,27 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
   }
   #homeModeBar .tabs button { min-height: 44px !important; flex: 1 1 50% !important; }
 }
+
+
+/* Catalogue cards: keep the complete product photo visible on web and native builds.
+   Override the legacy cover rule with a stable 4:3 frame and centered contain fit. */
+#view .grid > .card > .ph {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#view .grid > .card > .ph > img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
