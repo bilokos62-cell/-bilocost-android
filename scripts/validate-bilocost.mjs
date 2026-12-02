@@ -16,6 +16,7 @@ const geographyPatch = readFileSync("geography-selector.js", "utf8");
 const listingLocationPatch = readFileSync("listing-location.js", "utf8");
 const exchangeRatesPatch = readFileSync("exchange-rates.js", "utf8");
 const functionsSource = readFileSync("functions/index.js", "utf8");
+const telegramSource = readFileSync("functions/telegram-security.js", "utf8");
 const androidWorkflow = readFileSync(".github/workflows/android.yml", "utf8");
 const iosWorkflow = readFileSync(".github/workflows/ios.yml", "utf8");
 const hostingWorkflow = readFileSync(".github/workflows/firebase-hosting.yml", "utf8");
@@ -114,6 +115,13 @@ if (!geographyPatch.includes('state.province=provinces.find(x=>getId(x)===id)||n
 
 try { new vm.Script(geographyPatch, { filename: "geography-selector.js" }); } catch (error) { fail("Geography selector syntax error: " + error.message); }
 try { new vm.Script(functionsSource, { filename: "functions/index.js" }); } catch (error) { fail("Cloud Functions syntax error: " + error.message); }
+try { new vm.Script(telegramSource, { filename: "functions/telegram-security.js" }); } catch (error) { fail("Telegram Functions syntax error: " + error.message); }
+if (!functionsSource.includes('require("./telegram-security")')) fail("Telegram Functions are not exported from the Firebase entry point");
+for (const name of ["discoverBilocostTelegramChats", "configureBilocostTelegramChat", "testBilocostTelegram", "notifyTelegramNewOrder", "notifyTelegramNewReport"]) {
+  if (!telegramSource.includes("exports." + name)) fail("Telegram integration is missing " + name);
+}
+if (!telegramSource.includes('defineSecret("BILOCOST_TELEGRAM_BOT_TOKEN")')) fail("Telegram bot token must be loaded from Firebase Secret Manager");
+if (!telegramSource.includes('document: "orders/{orderId}"') || !telegramSource.includes('document: "reports/{reportId}"')) fail("Telegram order/report triggers are incomplete");
 if (firebaseConfig.functions?.source !== "functions") fail("Cloud Functions source is not configured in firebase.json");
 if (firebaseConfig.functions?.runtime !== "nodejs22") fail("Cloud Functions must use the supported Node.js 22 runtime");
 if (!firestoreRules.includes("match /orders/{orderId}") || !firestoreRules.includes("match /deliveryCodes/{orderId}")) fail("Secure order and delivery-code rules are missing");
