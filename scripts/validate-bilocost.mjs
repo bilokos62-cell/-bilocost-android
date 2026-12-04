@@ -125,6 +125,8 @@ if (!firestoreIndexes.indexes.some(index => index.collectionGroup === "orders" &
 if (!firestoreIndexes.indexes.some(index => index.collectionGroup === "orders" && index.fields.some(field => field.fieldPath === "sellerId") && index.fields.some(field => field.fieldPath === "createdAt"))) fail("Seller order-history index is missing");
 console.log("Delivery OTP module and backend syntax: valid.");
 if (!/match \/reels\/\{reelId\}[\s\S]*?allow create: if signedIn\(\)/.test(firestoreRules)) fail("Reel publication must allow any authenticated account without KYC.");
+if (!html.includes("durée : 5 à 30 secondes") || !html.includes("duration<5||duration>30")) fail("Reels client duration must be 5-30 seconds.");
+if (!/request\.resource\.data\.durationSeconds >= 5[\s\S]*?request\.resource\.data\.durationSeconds <= 30/.test(firestoreRules)) fail("Firestore Reels duration must be 5-30 seconds.");
 if (/match \/reels\/\{uid\}\/\{fileName\}[\s\S]*?identity_verifications/.test(storageRules)) fail("Reel Storage upload must not require identity verification.");
 console.log("Bilocost source validation passed.");
 console.log("JavaScript syntax: valid");
