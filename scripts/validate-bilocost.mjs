@@ -31,7 +31,7 @@ if (!html.includes('<div id="homeModeBar" aria-label="Mode du marché" hidden></
 if (!html.includes('modeBar.innerHTML=modeMatch[1]') || !html.includes('html=html.slice(modeMatch[0].length)')) fail("Home render must extract Acheter/Louer controls into the fixed mode bar");
 if (!responsiveCss.includes("#homeModeBar") || !responsiveCss.includes("#homeModeBar[hidden]")) fail("Fixed home mode bar CSS is incomplete");
 if (responsiveCss.includes("Settings and account screens: keep the document scrollable on phones")) fail("Conflicting legacy document-scroll override must stay removed");
-if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261204-maketi-filled-catalogue-02"')) fail("Home mode bar stylesheet cache key was not refreshed");
+if (!readFileSync("scripts/inject-responsive-layout.py", "utf8").includes('version = "20261204-product-images-only-03"')) fail("Home mode bar stylesheet cache key was not refreshed");
 if (!responsiveCss.includes("@media (min-width: 700px)") || !responsiveCss.includes("@media (min-width: 1100px)") || !responsiveCss.includes("grid-template-columns: repeat(5")) fail("Tablet and desktop responsive breakpoints are incomplete");
 
 const mobileScrollFixStart = responsiveCss.indexOf("BILOCOST MOBILE NAVIGATION — SINGLE SCROLL OWNER");
@@ -78,8 +78,8 @@ const checks = [
 if (!html.includes('loading="lazy" decoding="async" fetchpriority="low"')) fail("Listing and category images must lazy-load asynchronously");
 if (!html.includes("1600/Math.max(im.width,im.height)") || !html.includes("toDataURL(\"image/jpeg\",.88)")) fail("Listing photo processing must preserve high resolution and JPEG quality");
 if (!html.includes("object-fit:contain;background:var(--panel)") && !responsiveCss.includes("object-fit: contain !important; background: var(--panel)")) fail("Product photos must display without cropping");
-if (!html.includes('class="ph photo-frame"') || !uiRefinement.includes('#view .card > .photo-frame > img') || !uiRefinement.includes('aspect-ratio:4/5!important')) fail("Product card photo frame must use the portrait 4:5 viewport and contain fit");
-if (!responsiveCss.includes("#view .grid > .card > .ph > img") || !responsiveCss.includes("object-fit:contain") && !responsiveCss.includes("object-fit: contain !important") || !responsiveCss.includes("aspect-ratio: 4 / 5") && !responsiveCss.includes("aspect-ratio:4 / 5")) fail("Shared product catalogue photo fitting must be enforced for web and native builds");
+if (!html.includes('class="ph photo-frame"') || !uiRefinement.includes('#view .card > .photo-frame > img') || !uiRefinement.includes('aspect-ratio:1/1!important')) fail("Product card photo frame must use the portrait 4:5 viewport and contain fit");
+if (!responsiveCss.includes("#view .grid > .card > .ph > img") || !responsiveCss.includes("object-fit:contain") && !responsiveCss.includes("object-fit: contain !important") || !responsiveCss.includes("aspect-ratio: 1 / 1") && !responsiveCss.includes("aspect-ratio:1 / 1")) fail("Shared product catalogue photo fitting must be enforced for web and native builds");
 
 for (const [label, pattern] of checks) {
   if (!pattern.test(html)) fail(label + " is missing");
