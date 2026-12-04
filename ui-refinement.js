@@ -52,7 +52,7 @@
     #view .ph{overflow:hidden;background:var(--panel)}
     #view .ph img{width:100%;height:100%;object-fit:contain;padding:6px}
     /* Product catalogue: make the photo viewport itself deterministic. */
-    #view .card > .photo-frame{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/4!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding:0!important;}
+    #view .card > .photo-frame{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/5!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding:0!important;}
     #view .card > .photo-frame > img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:8px!important;margin:0!important;box-sizing:border-box!important;}
     #view .card > .photo-frame > .nopic{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;}
 
