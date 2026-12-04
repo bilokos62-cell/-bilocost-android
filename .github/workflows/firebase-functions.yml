@@ -10,7 +10,6 @@ on:
       - 'firebase.json'
       - 'firestore.rules'
       - 'storage.rules'
-      - 'storage.rules'
       - '.github/workflows/firebase-functions.yml'
 
 permissions:
