@@ -9,6 +9,7 @@ on:
       - 'functions/**'
       - 'firebase.json'
       - 'firestore.rules'
+      - 'storage.rules'
       - '.github/workflows/firebase-functions.yml'
 
 permissions:
@@ -43,4 +44,4 @@ jobs:
             exit 1
           fi
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          firebase deploy --only functions,firestore:rules --project bilocost-a8136
+          firebase deploy --only functions,firestore:rules,storage --project bilocost-a8136
