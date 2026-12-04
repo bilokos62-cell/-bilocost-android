@@ -1922,3 +1922,5 @@ nav > div {border:1px solid var(--bilo-border-soft);box-shadow:0 12px 32px rgba(
  #view .grid > .card .meta {font-size:10px}
 }
 @media (prefers-reduced-motion:reduce) {#view .grid > .card {transition:none}}
+
+/* Shared visual refresh revision: 2026-12-04 */
