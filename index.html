@@ -677,7 +677,7 @@ function phs(){const e=$("#phs");if(e)e.innerHTML=S.photos.map((p,i)=>`<div styl
 function addPhotos(files){[...files].slice(0,4-S.photos.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").imageSmoothingQuality="high";c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.photos.push(c.toDataURL("image/jpeg",.88));phs()};im.src=r.result};r.readAsDataURL(f)})}
 
 
-/* Réels Bilocost : publication réservée aux identités approuvées. */
+/* Réels Bilocost : publication ouverte à tout compte connecté. */
 let reelSelectedFile=null;
 function reelScreen(){
  const verified=!!(S.user&&S.user.verificationStatus==="verified");
@@ -696,7 +696,7 @@ async function reelLoad(){
   const q=await Promise.race([query,new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("Délai dépassé : le serveur ne répond pas.")),15000)})]);
   if(!root.isConnected)return;
   if(!q.docs.length){root.innerHTML='<div class="reel-empty">Aucun Réel pour le moment. Soyez parmi les premiers à présenter un produit !</div>';return}
-  root.innerHTML=q.docs.map(d=>{const x=d.data();return '<article class="reel-card"><video class="reel-video" controls playsinline preload="metadata" src="'+esc(x.videoUrl)+'"></video><div class="reel-meta"><b>'+esc(x.productTitle||"Produit Bilocost")+'</b><div class="sub">'+esc(x.ownerName||"Vendeur vérifié")+'</div><div style="margin-top:8px">'+esc(x.caption||"")+'</div><button class="btn out sm" style="margin-top:10px" data-act="reel-boost" data-v="'+esc(d.id)+'">Booster ce Réel</button></div></article>'}).join("");
+  root.innerHTML=q.docs.map(d=>{const x=d.data();return '<article class="reel-card"><video class="reel-video" controls playsinline preload="metadata" src="'+esc(x.videoUrl)+'"></video><div class="reel-meta"><b>'+esc(x.productTitle||"Produit Bilocost")+'</b><div class="sub">'+esc(x.ownerName||"Vendeur Bilocost")+'</div><div style="margin-top:8px">'+esc(x.caption||"")+'</div><button class="btn out sm" style="margin-top:10px" data-act="reel-boost" data-v="'+esc(d.id)+'">Booster ce Réel</button></div></article>'}).join("");
  }catch(e){
   console.error("Reels load",e);
   if(root.isConnected)root.innerHTML='<div class="reel-empty" role="alert"><b>Les Réels ne sont pas disponibles pour le moment.</b><p class="sub">'+esc(e&&e.message?e.message:"Vérifiez la connexion Firebase et les index Firestore.")+'</p><button class="btn out sm" type="button" onclick="reelLoad()">Réessayer</button></div>';
