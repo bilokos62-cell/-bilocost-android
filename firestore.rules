@@ -219,13 +219,12 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Reels: public feed only contains active clips; publishing requires approved KYC.
+    // Reels: any authenticated account may publish; identity verification is not required.
     match /reels/{reelId} {
       allow read: if resource.data.status == "ACTIVE"
         || (signedIn() && resource.data.ownerId == request.auth.uid)
         || isAdmin();
       allow create: if signedIn()
-        && hasVerifiedIdentity(request.auth.uid)
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.productTitle is string
         && request.resource.data.productTitle.size() > 0
