@@ -123,6 +123,8 @@ if (!functionsSource.includes("exports.createDeliveryOrder") || !functionsSource
 if (!firestoreIndexes.indexes.some(index => index.collectionGroup === "orders" && index.fields.some(field => field.fieldPath === "buyerId") && index.fields.some(field => field.fieldPath === "createdAt"))) fail("Buyer order-history index is missing");
 if (!firestoreIndexes.indexes.some(index => index.collectionGroup === "orders" && index.fields.some(field => field.fieldPath === "sellerId") && index.fields.some(field => field.fieldPath === "createdAt"))) fail("Seller order-history index is missing");
 console.log("Delivery OTP module and backend syntax: valid.");
+if (!/match \/reels\/\{reelId\}[\s\S]*?allow create: if signedIn\(\)/.test(firestoreRules)) fail("Reel publication must allow any authenticated account without KYC.");
+if (/match \/reels\/\{uid\}\/\{fileName\}[\s\S]*?identity_verifications/.test(storageRules)) fail("Reel Storage upload must not require identity verification.");
 console.log("Bilocost source validation passed.");
 console.log("JavaScript syntax: valid");
 console.log("Core integrations detected: " + checks.length);
