@@ -78,7 +78,7 @@ const checks = [
 if (!html.includes('loading="lazy" decoding="async" fetchpriority="low"')) fail("Listing and category images must lazy-load asynchronously");
 if (!html.includes("1600/Math.max(im.width,im.height)") || !html.includes("toDataURL(\"image/jpeg\",.88)")) fail("Listing photo processing must preserve high resolution and JPEG quality");
 if (!html.includes("object-fit:contain;background:var(--panel)") && !responsiveCss.includes("object-fit: contain !important; background: var(--panel)")) fail("Product photos must display without cropping");
-if (!html.includes('class="ph photo-frame"') || !uiRefinement.includes('#view .card > .photo-frame > img') || !uiRefinement.includes('aspect-ratio:4/5!important')) fail("Product card photo frame must use the portrait 3:4 viewport and contain fit");
+if (!html.includes('class="ph photo-frame"') || !uiRefinement.includes('#view .card > .photo-frame > img') || !uiRefinement.includes('aspect-ratio:4/5!important')) fail("Product card photo frame must use the portrait 4:5 viewport and contain fit");
 if (!responsiveCss.includes("#view .grid > .card > .ph > img") || !responsiveCss.includes("object-fit: contain !important") || !responsiveCss.includes("aspect-ratio: 4 / 5")) fail("Shared product catalogue photo fitting must be enforced for web and native builds");
 
 for (const [label, pattern] of checks) {
