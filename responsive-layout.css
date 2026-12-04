@@ -1924,3 +1924,32 @@ nav > div {border:1px solid var(--bilo-border-soft);box-shadow:0 12px 32px rgba(
 @media (prefers-reduced-motion:reduce) {#view .grid > .card {transition:none}}
 
 /* Shared visual refresh revision: 2026-12-04 */
+
+/* Fill unused tablet catalogue space instead of leaving white holes.
+   The last incomplete row expands evenly; the canvas uses a soft branded
+   surface so the viewport never ends in a stark white empty block. */
+@media (min-width:700px) and (max-width:1099px) {
+  #view.wrap {
+    background: #f1f5f3 !important;
+    min-height: 100% !important;
+  }
+  #view .grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+  #view .grid > .card { grid-column: span 2 !important; }
+  #view .grid > .card:nth-child(3n+1):nth-last-child(2),
+  #view .grid > .card:nth-child(3n+2):last-child {
+    grid-column: span 3 !important;
+  }
+  #view .grid > .card:nth-child(3n+1):last-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (max-width:699px) {
+  #view.wrap { background: #f1f5f3 !important; }
+}
+:root[data-theme="dark"] #view.wrap {
+  background: #101a15 !important;
+}
