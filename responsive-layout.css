@@ -1848,108 +1848,16 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
   box-sizing: border-box !important;
 }
 
-
-/* MAKETI-inspired visual system: Bilocost brand edition.
-   Shared by Firebase Hosting, Android and iOS builds. */
-:root {
-  --bilo-surface-raised: color-mix(in srgb, var(--card) 94%, white 6%);
-  --bilo-border-soft: color-mix(in srgb, var(--line) 82%, transparent);
-  --bilo-shadow-card: 0 12px 30px rgba(0,0,0,.16);
+/* Product images only: enlarge the photo area without changing Bilocost's
+   existing colours, cards, typography, navigation, spacing or page layout. */
+#view .grid > .card > .ph {
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
 }
-#view.wrap {width:100%;max-width:1560px;margin-inline:auto;padding:clamp(14px,2.2vw,30px) clamp(14px,2.5vw,38px) 120px}
-#view .search {gap:10px;margin:0 0 18px}
-#view .search input {min-width:0;min-height:52px;border:1px solid var(--bilo-border-soft);border-radius:15px;background:var(--panel);padding-inline:16px}
-#view .search button {flex:0 0 52px;min-height:52px;border:1px solid var(--bilo-border-soft);border-radius:15px}
-#view .rail {gap:10px;margin:0 0 20px;padding:2px 1px 8px}
-#view .cat {flex:0 0 82px;width:82px;color:var(--mute);font-size:11px;font-weight:700;line-height:1.3}
-#view .cat span {width:58px;height:58px;margin-bottom:7px;border:1px solid var(--bilo-border-soft);border-radius:17px;background:var(--panel);color:var(--ink)}
-#view .cat[aria-pressed="true"] span {border-color:var(--pri);background:var(--mint);color:var(--mint-t);box-shadow:0 5px 16px rgba(0,154,73,.15)}
-#view .hero {position:relative;isolation:isolate;min-height:210px;margin:0 0 20px;padding:clamp(20px,3vw,34px);overflow:hidden;align-items:center;border:1px solid rgba(110,231,183,.2);border-radius:22px;background:radial-gradient(ellipse at 88% 12%,rgba(110,231,183,.2),transparent 38%),linear-gradient(120deg,#063d27 0%,#087c43 58%,#0b5b49 100%);box-shadow:0 14px 34px rgba(0,0,0,.16)}
-#view .hero:before {content:"";position:absolute;z-index:-1;width:230px;height:230px;right:2%;top:-105px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
-#view .hero h1 {max-width:620px;margin:10px 0 8px;font-size:clamp(22px,3vw,34px);line-height:1.13;letter-spacing:-.04em}
-#view .hero p {max-width:560px;font-size:clamp(13px,1.35vw,16px);line-height:1.55}
-#view .hero .flag {width:clamp(62px,9vw,100px);height:auto;transform:rotate(-4deg);opacity:.96}
-#view .two {gap:10px}
-#view .two .btn {min-height:48px;border-radius:13px;font-weight:800}
-#view .row {gap:14px;margin:24px 0 12px;align-items:flex-end}
-#view .row h2,#view > h2 {font-size:clamp(20px,2vw,26px);font-weight:850;letter-spacing:-.04em}
-#view .row .sub {margin-top:4px;font-size:13px}
-#view .lnk {flex:0 0 auto;color:var(--mint-t);font-weight:800;text-decoration:none}
-#view .sort,#view .fbar {gap:9px;margin:0 0 14px;padding:2px 1px 7px}
-#view .chip {min-height:38px;padding:8px 14px;border:1px solid var(--bilo-border-soft);border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:750;white-space:nowrap}
-#view .chip[aria-pressed="true"] {border-color:var(--pri);background:var(--mint);color:var(--mint-t)}
-#view .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(10px,1.35vw,18px)}
-#view .grid > .card {display:flex;min-width:0;flex-direction:column;overflow:hidden;padding:0;border:1px solid var(--bilo-border-soft);border-radius:18px;background:var(--bilo-surface-raised);color:var(--ink);text-align:left;box-shadow:var(--bilo-shadow-card);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-#view .grid > .card:active {transform:scale(.985)}
-#view .grid > .card > .ph {position:relative;display:block;width:100%;aspect-ratio:4 / 5;min-height:0;overflow:hidden;border-radius:0;background:var(--panel)}
-#view .grid > .card > .ph > img {position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;padding:8px;background:transparent}
-#view .grid > .card > .ph > .badge {left:9px;bottom:9px;max-width:calc(100% - 18px);padding:5px 10px;border:1px solid rgba(110,231,183,.18);border-radius:999px;background:rgba(5,45,29,.92);color:#8ff0c4;font-size:10px;font-weight:800}
-#view .grid > .card > .ph > .fav {top:9px;right:9px;width:36px;height:36px;border:1px solid rgba(15,23,42,.08);border-radius:50%;background:rgba(255,255,255,.94);color:#263548;box-shadow:0 3px 10px rgba(0,0,0,.12)}
-#view .grid > .card > .in {display:flex;min-width:0;flex:1;flex-direction:column;gap:7px;padding:12px 12px 14px}
-#view .grid > .card h3 {display:-webkit-box;min-height:2.6em;margin:0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--ink);font-size:clamp(13px,1.1vw,16px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}
-#view .grid > .card .cdf {margin-top:2px;color:var(--pri);font-size:clamp(15px,1.35vw,19px);font-weight:900;line-height:1.2}
-#view .grid > .card .usd {color:var(--mute);font-size:11px;line-height:1.35}
-#view .grid > .card .tag {align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#view .grid > .card .meta {display:flex;flex-wrap:wrap;gap:5px 10px;justify-content:space-between;margin-top:auto;padding-top:9px;border-top:1px solid var(--bilo-border-soft);color:var(--mute);font-size:11px;line-height:1.4}
-#view .cg {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#view .cg > button {min-width:0;padding:10px;overflow:hidden;border:1px solid var(--bilo-border-soft);border-radius:17px;background:var(--bilo-surface-raised);color:var(--ink);text-align:left;box-shadow:var(--bilo-shadow-card)}
-#view .cg .t {aspect-ratio:4 / 3;margin-bottom:10px;overflow:hidden;border-radius:12px;background:var(--panel)}
-#view .cg .t img {width:100%;height:100%;object-fit:cover}
-#view .cg > button b {display:block;overflow-wrap:anywhere;font-size:13px;font-weight:800}
-#view .cg > button .sub {margin-top:4px;font-size:11px}
-#view .seller,#view .lr,#view .safe,#view .warn {border-radius:16px}
-#view .btn {min-height:48px;border-radius:13px;font-weight:800}
-nav > div {border:1px solid var(--bilo-border-soft);box-shadow:0 12px 32px rgba(0,0,0,.18)}
-@media (min-width:700px) {
- #view.wrap {padding-top:26px}
- #view .grid,#view .cg {grid-template-columns:repeat(3,minmax(0,1fr))}
- #view .grid > .card {border-radius:19px}
- #view .grid > .card > .in {padding:13px 14px 15px;gap:8px}
- #view .grid > .card h3 {min-height:2.7em}
- #view .hero {min-height:230px}
-}
-@media (min-width:1100px) {
- #view .grid,#view .cg {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
- #view .hero {min-height:260px}
- #view .grid > .card:hover {transform:translateY(-3px);border-color:color-mix(in srgb,var(--pri) 45%,var(--line));box-shadow:0 18px 38px rgba(0,0,0,.22)}
-}
-@media (max-width:420px) {
- #view.wrap {padding-left:12px;padding-right:12px}
- #view .grid {gap:9px}
- #view .grid > .card {border-radius:15px}
- #view .grid > .card > .in {padding:9px 9px 11px;gap:6px}
- #view .grid > .card > .ph > img {padding:5px}
- #view .grid > .card .meta {font-size:10px}
-}
-@media (prefers-reduced-motion:reduce) {#view .grid > .card {transition:none}}
-
-/* Shared visual refresh revision: 2026-12-04 */
-
-/* Fill unused tablet catalogue space instead of leaving white holes.
-   The last incomplete row expands evenly; the canvas uses a soft branded
-   surface so the viewport never ends in a stark white empty block. */
-@media (min-width:700px) and (max-width:1099px) {
-  #view.wrap {
-    background: #f1f5f3 !important;
-    min-height: 100% !important;
-  }
-  #view .grid {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-  #view .grid > .card { grid-column: span 2 !important; }
-  #view .grid > .card:nth-child(3n+1):nth-last-child(2),
-  #view .grid > .card:nth-child(3n+2):last-child {
-    grid-column: span 3 !important;
-  }
-  #view .grid > .card:nth-child(3n+1):last-child {
-    grid-column: 1 / -1 !important;
-  }
-}
-@media (max-width:699px) {
-  #view.wrap { background: #f1f5f3 !important; }
-}
-:root[data-theme="dark"] #view.wrap {
-  background: #101a15 !important;
+#view .grid > .card > .ph > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 2px !important;
 }
