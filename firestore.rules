@@ -231,7 +231,7 @@ service cloud.firestore {
         && request.resource.data.productTitle.size() <= 100
         && request.resource.data.durationSeconds is number
         && request.resource.data.durationSeconds >= 5
-        && request.resource.data.durationSeconds <= 10
+        && request.resource.data.durationSeconds <= 30
         && request.resource.data.videoUrl is string
         && request.resource.data.storagePath.matches("reels/" + request.auth.uid + "/.*")
         && request.resource.data.status == "ACTIVE"
