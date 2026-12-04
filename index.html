@@ -707,7 +707,7 @@ async function reelLoad(){
 }
 function reelNewSheet(){
  if(!S.user)return needUser();
- sheet('<h2>Publier un Réel</h2><p class="sub">Vidéo verticale ou horizontale, durée obligatoire : 5 à 10 secondes.</p><div class="reel-upload"><label>Vidéo du produit</label><input id="reelFile" type="file" accept="video/mp4,video/webm,video/quicktime"><label>Nom du produit *</label><input class="f" id="reelTitle" maxlength="100" placeholder="Ex. : Sneakers Nike"><label>Présentation</label><textarea class="f" id="reelCaption" maxlength="240" placeholder="Décrivez brièvement le produit"></textarea><div id="reelPreview" class="sub">Aucune vidéo sélectionnée.</div><button class="btn" data-act="reel-publish">Publier le Réel</button></div><div class="warn">Un boost payant est facultatif. Sans boost, votre Réel peut toujours apparaître dans le fil.</div>');
+ sheet('<h2>Publier un Réel</h2><p class="sub">Vidéo verticale ou horizontale, durée : 5 à 30 secondes.</p><div class="reel-upload"><label>Vidéo du produit</label><input id="reelFile" type="file" accept="video/mp4,video/webm,video/quicktime"><label>Nom du produit *</label><input class="f" id="reelTitle" maxlength="100" placeholder="Ex. : Sneakers Nike"><label>Présentation</label><textarea class="f" id="reelCaption" maxlength="240" placeholder="Décrivez brièvement le produit"></textarea><div id="reelPreview" class="sub">Aucune vidéo sélectionnée.</div><button class="btn" data-act="reel-publish">Publier le Réel</button></div><div class="warn">Un boost payant est facultatif. Sans boost, votre Réel peut toujours apparaître dans le fil.</div>');
 }
 async function reelPublish(){
  if(!S.user)return needUser();
@@ -716,7 +716,7 @@ async function reelPublish(){
  if(!/^video\/(mp4|webm|quicktime)$/.test(file.type))return toast("Format vidéo accepté : MP4, WEBM ou MOV.");
  if(file.size>30*1024*1024)return toast("La vidéo ne peut pas dépasser 30 Mo.");
  const temp=document.createElement("video");temp.preload="metadata";const duration=await new Promise((resolve,reject)=>{temp.onloadedmetadata=()=>resolve(temp.duration);temp.onerror=()=>reject(new Error("Vidéo illisible"));temp.src=URL.createObjectURL(file)});
- if(!Number.isFinite(duration)||duration<5||duration>10){URL.revokeObjectURL(temp.src);return toast("La vidéo doit durer entre 5 et 10 secondes.");}
+ if(!Number.isFinite(duration)||duration<5||duration>30){URL.revokeObjectURL(temp.src);return toast("La vidéo doit durer entre 5 et 30 secondes.");}
  const btn=document.querySelector('[data-act="reel-publish"]');if(btn)btn.disabled=true;
  try{
   const id=FB.F.doc(FB.F.collection(FB.db,"reels")).id,path="reels/"+S.user.uid+"/"+id+".mp4",ref=FB.O.ref(FB.st,path);
