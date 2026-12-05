@@ -233,7 +233,15 @@ service cloud.firestore {
         && request.resource.data.durationSeconds >= 5
         && request.resource.data.durationSeconds <= 30
         && request.resource.data.videoUrl is string
-        && request.resource.data.storagePath.matches("reels/" + request.auth.uid + "/.*")
+        && request.resource.data.videoUrl.matches("^https://res[.]cloudinary[.]com/fwqkvvum/video/upload/.*")
+        && request.resource.data.videoProvider == "cloudinary"
+        && request.resource.data.publicId is string
+        && request.resource.data.publicId.size() > 0
+        && request.resource.data.storagePath == "bilocost/reels"
+        && request.resource.data.fileFormat in ["mp4", "webm", "mov"]
+        && request.resource.data.fileSizeBytes is number
+        && request.resource.data.fileSizeBytes > 0
+        && request.resource.data.fileSizeBytes <= 31457280
         && request.resource.data.status == "ACTIVE"
         && request.resource.data.boostStatus == "NONE";
       allow update: if isAdmin();
