@@ -681,7 +681,7 @@ function addPhotos(files){[...files].slice(0,4-S.photos.length).forEach(f=>{cons
 let reelSelectedFile=null;
 function reelScreen(){
  const verified=!!(S.user&&S.user.verificationStatus==="verified");
- return `<div class="row" style="align-items:center"><div><h2>Réel Bilocost</h2><div class="sub">Des vidéos courtes de 5 à 10 secondes pour présenter un produit</div></div><button class="btn sm" data-act="reel-new">＋ Publier</button></div>
+ return `<div class="row" style="align-items:center"><div><h2>Réel Bilocost</h2><div class="sub">Des vidéos courtes de 5 à 30 secondes pour présenter un produit</div></div><button class="btn sm" data-act="reel-new">＋ Publier</button></div>
  <div id="reelFeed"><div class="reel-empty">Chargement des Réels…</div></div>`;
 }
 async function reelLoad(){
@@ -711,20 +711,40 @@ function reelNewSheet(){
 }
 async function reelPublish(){
  if(!S.user)return needUser();
+ if(!FB||!FB.F)return toast("Connexion à la base de données indisponible.");
  const file=(document.querySelector("#reelFile")||{}).files?.[0],title=(document.querySelector("#reelTitle")||{}).value.trim(),caption=(document.querySelector("#reelCaption")||{}).value.trim();
  if(!file||!title)return toast("Sélectionnez une vidéo et indiquez le nom du produit.");
- if(!/^video\/(mp4|webm|quicktime)$/.test(file.type))return toast("Format vidéo accepté : MP4, WEBM ou MOV.");
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ const formats={"mp4":{mime:"video/mp4",format:"mp4"},"webm":{mime:"video/webm",format:"webm"},"mov":{mime:"video/quicktime",format:"mov"}};
+ const media=formats[ext];
+ if(!media||!(file.type===media.mime||file.type===""))return toast("Format vidéo accepté : MP4, WEBM ou MOV.");
  if(file.size>30*1024*1024)return toast("La vidéo ne peut pas dépasser 30 Mo.");
- const temp=document.createElement("video");temp.preload="metadata";const duration=await new Promise((resolve,reject)=>{temp.onloadedmetadata=()=>resolve(temp.duration);temp.onerror=()=>reject(new Error("Vidéo illisible"));temp.src=URL.createObjectURL(file)});
- if(!Number.isFinite(duration)||duration<5||duration>30){URL.revokeObjectURL(temp.src);return toast("La vidéo doit durer entre 5 et 30 secondes.");}
- const btn=document.querySelector('[data-act="reel-publish"]');if(btn)btn.disabled=true;
+ const objectUrl=URL.createObjectURL(file),temp=document.createElement("video");temp.preload="metadata";
+ let duration;
+ try{duration=await new Promise((resolve,reject)=>{temp.onloadedmetadata=()=>resolve(temp.duration);temp.onerror=()=>reject(new Error("Vidéo illisible"));temp.src=objectUrl})}
+ catch(e){URL.revokeObjectURL(objectUrl);return toast("Impossible de lire cette vidéo. Choisissez un autre fichier.")}
+ URL.revokeObjectURL(objectUrl);
+ if(!Number.isFinite(duration)||duration<5||duration>30)return toast("La vidéo doit durer entre 5 et 30 secondes.");
+ const btn=document.querySelector('[data-act="reel-publish"]');if(btn){btn.disabled=true;btn.textContent="Envoi de la vidéo…"}
  try{
-  const id=FB.F.doc(FB.F.collection(FB.db,"reels")).id,path="reels/"+S.user.uid+"/"+id+".mp4",ref=FB.O.ref(FB.st,path);
-  await FB.O.uploadBytes(ref,file,{contentType:file.type});
-  const videoUrl=await FB.O.getDownloadURL(ref);
-  await FB.F.setDoc(FB.F.doc(FB.db,"reels",id),{ownerId:S.user.uid,ownerName:S.user.name,productTitle:title,caption,videoUrl,storagePath:path,durationSeconds:duration,status:"ACTIVE",boostStatus:"NONE",createdAt:FB.F.serverTimestamp()});
+  const form=new FormData();form.append("file",file,file.name);form.append("upload_preset","bilocost_reels");
+  const response=await fetch("https://api.cloudinary.com/v1_1/fwqkvvum/video/upload",{method:"POST",body:form});
+  const uploaded=await response.json().catch(()=>({}));
+  if(!response.ok||!uploaded.secure_url||!uploaded.public_id)throw new Error(uploaded.error&&uploaded.error.message||"Échec de l’envoi vidéo vers Cloudinary.");
+  if(!uploaded.secure_url.startsWith("https://res.cloudinary.com/fwqkvvum/video/upload/"))throw new Error("Cloudinary a retourné une adresse vidéo inattendue.");
+  const id=FB.F.doc(FB.F.collection(FB.db,"reels")).id;
+  await FB.F.setDoc(FB.F.doc(FB.db,"reels",id),{
+   ownerId:S.user.uid,ownerName:S.user.name,productTitle:title,caption,
+   videoUrl:uploaded.secure_url,videoProvider:"cloudinary",publicId:uploaded.public_id,
+   storagePath:"bilocost/reels",durationSeconds:duration,fileFormat:media.format,
+   fileSizeBytes:file.size,status:"ACTIVE",boostStatus:"NONE",createdAt:FB.F.serverTimestamp()
+  });
   close_();S.tab="reels";render();setTimeout(reelLoad,0);toast("Votre Réel est publié.");
- }catch(e){console.error(e);if(btn)btn.disabled=false;toast("Publication impossible : "+(e.code||e.message||"erreur Firebase"))}
+ }catch(e){
+  console.error("Cloudinary Reel upload",e);
+  if(btn){btn.disabled=false;btn.textContent="Publier le Réel"}
+  toast("Publication impossible : "+(e.message||"erreur d’envoi"));
+ }
 }
 async function reelBoostRequest(id){
  if(!S.user)return needUser();
