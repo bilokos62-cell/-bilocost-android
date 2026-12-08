@@ -1861,3 +1861,258 @@ p, small, label, .sub, .meta, .muted, .hint, .description, .caption,
   object-position: center !important;
   padding: 2px !important;
 }
+
+
+/* ============================================================
+   BILOCOST VISUAL SYSTEM — December 2026
+   Consistent surfaces, stronger hierarchy and accessible contrast.
+   Presentation-only overrides: preserve application behavior,
+   existing navigation and the single-owner mobile scroll model.
+   ============================================================ */
+:root {
+  --bilo-radius-card: 20px;
+  --bilo-radius-control: 14px;
+  --bilo-elevation-1: 0 2px 8px rgba(15, 23, 42, .06);
+  --bilo-elevation-2: 0 10px 28px rgba(15, 23, 42, .10);
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid rgba(0, 154, 73, .48) !important;
+  outline-offset: 3px !important;
+}
+header {
+  min-height: 64px;
+  border-bottom-color: var(--line);
+  box-shadow: 0 3px 16px rgba(2, 8, 23, .07);
+}
+header .logo b { letter-spacing: -.045em; }
+.commune, .search input, .search button {
+  border: 1px solid var(--line);
+  box-shadow: var(--bilo-elevation-1);
+}
+.search input { transition: border-color .18s ease, box-shadow .18s ease; }
+.search input:focus {
+  border-color: var(--pri);
+  box-shadow: 0 0 0 3px rgba(0, 154, 73, .13);
+  outline: none;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 110, 55, .18);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  right: -76px;
+  top: -96px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.045), 0 0 0 50px rgba(255,255,255,.035);
+  pointer-events: none;
+}
+.cat span {
+  border: 1px solid var(--line);
+  box-shadow: var(--bilo-elevation-1);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.cat:active span { transform: scale(.96); }
+.cat[aria-pressed=true] span { border-color: transparent; }
+#view .grid, #view .cg { align-items: stretch; }
+#view .card {
+  min-width: 0;
+  border-radius: var(--bilo-radius-card);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--bilo-elevation-1);
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+#view .card .in { min-width: 0; }
+#view .card h3 {
+  line-height: 1.38;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#view .card .cdf, #view .card .price, #view .card .amount {
+  color: var(--pri);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+#view .card .ph,
+#view .card > .photo-frame {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+#view .card .ph img,
+#view .card > .photo-frame > img {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+#view .btn, #page .btn, #sheetBody .btn {
+  border-radius: var(--bilo-radius-control);
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+#view input, #view select, #view textarea,
+#page input, #page select, #page textarea {
+  max-width: 100%;
+  border-radius: var(--bilo-radius-control);
+}
+#view .seller, #view .safe, #view .warn,
+#page .seller, #page .safe, #page .warn {
+  border-radius: 16px;
+}
+nav {
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 22px rgba(2, 8, 23, .07);
+}
+nav button[aria-current="page"] { font-weight: 800; }
+@media (hover: hover) and (pointer: fine) {
+  #view .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--bilo-elevation-2);
+    border-color: rgba(0,154,73,.32);
+  }
+  .cat:hover span { transform: translateY(-2px); }
+}
+@media (min-width: 700px) {
+  header { min-height: 72px; }
+  .hero { border-radius: 28px; }
+  #view .grid { gap: 18px; }
+  #view .card .in { padding: 14px 15px 16px; }
+}
+@media (min-width: 1100px) {
+  header { position: sticky; top: 0; }
+  nav { box-shadow: 4px 0 22px rgba(2,8,23,.06); }
+  #view .grid { gap: 20px; }
+}
+@media (max-width: 699px) {
+  header { min-height: 60px; padding-left: 14px; padding-right: 14px; }
+  #view .grid, #view .cg { gap: 10px; }
+  #view .card { border-radius: 16px; }
+  #view .card .in { padding: 9px 10px 12px; }
+  #view .card h3 { font-size: 12px; line-height: 1.35; }
+  #view .card .ph,
+  #view .card > .photo-frame { aspect-ratio: 1 / 1 !important; }
+  .hero { border-radius: 20px; padding: 18px; }
+  .hero h1 { font-size: clamp(22px, 6vw, 28px); line-height: 1.18; }
+}
+@media (max-width: 360px) {
+  #view .grid, #view .cg { gap: 8px; }
+  #view .card .in { padding: 8px 8px 10px; }
+  .commune { padding: 7px 9px; font-size: 11px; }
+}
+
+/* Light mode: keep all marketplace surfaces and controls readable. */
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app,
+:root[data-theme="light"] #view,
+:root[data-theme="light"] #page {
+  background: #f6f8fa !important;
+  color: #17212b !important;
+}
+:root[data-theme="light"] header,
+:root[data-theme="light"] nav,
+:root[data-theme="light"] #homeModeBar {
+  background: rgba(255,255,255,.97) !important;
+  color: #17212b !important;
+  border-color: #e1e7ee !important;
+}
+:root[data-theme="light"] #view .card,
+:root[data-theme="light"] #view .seller,
+:root[data-theme="light"] #view .safe,
+:root[data-theme="light"] #view .warn,
+:root[data-theme="light"] #page .pw .card,
+:root[data-theme="light"] #page .pw .seller,
+:root[data-theme="light"] #page .pw .safe,
+:root[data-theme="light"] #page .pw .warn {
+  background: #ffffff !important;
+  color: #17212b !important;
+  border-color: #e1e7ee !important;
+}
+:root[data-theme="light"] #view .card h1,
+:root[data-theme="light"] #view .card h2,
+:root[data-theme="light"] #view .card h3,
+:root[data-theme="light"] #view .card b,
+:root[data-theme="light"] #view .card strong,
+:root[data-theme="light"] #view .seller b,
+:root[data-theme="light"] #view .seller strong {
+  color: #17212b !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view .card p,
+:root[data-theme="light"] #view .card small,
+:root[data-theme="light"] #view .seller small,
+:root[data-theme="light"] #view .sub,
+:root[data-theme="light"] #view .meta {
+  color: #586579 !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] #view .card .ph,
+:root[data-theme="light"] #view .card > .photo-frame,
+:root[data-theme="light"] #view .search input,
+:root[data-theme="light"] #view .search button,
+:root[data-theme="light"] #view .cat span {
+  background: #f1f5f9 !important;
+  border-color: #e1e7ee !important;
+}
+:root[data-theme="light"] #view input,
+:root[data-theme="light"] #view select,
+:root[data-theme="light"] #view textarea,
+:root[data-theme="light"] #page input,
+:root[data-theme="light"] #page select,
+:root[data-theme="light"] #page textarea {
+  background: #ffffff !important;
+  color: #17212b !important;
+  border-color: #cbd5e1 !important;
+}
+:root[data-theme="light"] #view input::placeholder,
+:root[data-theme="light"] #view textarea::placeholder,
+:root[data-theme="light"] #page input::placeholder,
+:root[data-theme="light"] #page textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] nav button { color: #526174; }
+:root[data-theme="light"] nav button[aria-current="page"] {
+  color: #087a45 !important;
+}
+:root[data-theme="light"] #view .card .cdf,
+:root[data-theme="light"] #view .card .price,
+:root[data-theme="light"] #view .card .amount {
+  color: #087a45 !important;
+}
+:root[data-theme="light"] #page .pw,
+:root[data-theme="light"] #page .pw h1,
+:root[data-theme="light"] #page .pw h2,
+:root[data-theme="light"] #page .pw h3,
+:root[data-theme="light"] #page .pw b,
+:root[data-theme="light"] #page .pw strong {
+  color: #17212b !important;
+}
+:root[data-theme="light"] #page .pw p,
+:root[data-theme="light"] #page .pw small,
+:root[data-theme="light"] #page .pw label {
+  color: #586579 !important;
+}
+
+/* Respect device accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+  #view .card, .cat span, #view .btn, #page .btn {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
