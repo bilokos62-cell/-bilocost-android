@@ -2020,7 +2020,7 @@ nav button[aria-current="page"] { font-weight: 800; }
 :root[data-theme="light"] .app,
 :root[data-theme="light"] #view,
 :root[data-theme="light"] #page {
-  background: #f6f8fa !important;
+  background: #ffffff !important;
   color: #17212b !important;
 }
 :root[data-theme="light"] header,
